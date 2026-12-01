@@ -1,8 +1,8 @@
 ---
 perennite: evolutif
 stability: evolutif
-duree_de_vie_estimee: 3-5 ans
-raison: Les outils d'installation (Node, npm, VS Code) évoluent mais les principes restent.
+duree_de_vie_estimee: "2-3 ans pour les principes ; détails d’outillage à vérifier à chaque mise à jour"
+raison: "Les principes de diagnostic restent utiles, mais les outils et leurs versions évoluent."
 acte: comprendre
 cognitive_level: L1
 perturbation_modes: [consigne_simple, premiere_execution]
@@ -14,102 +14,94 @@ source_verified_on: null
 source_type: "internal"
 canonical_resource: "00-SOCLE/01-GETTING-STARTED/01-START_HERE.md"
 source_url: null
-source_scope: "Notion et parcours internes reliés à 00-SOCLE/01-GETTING-STARTED/01-START_HERE.md ; la provenance interne ne couvre pas les affirmations externes hors de ce périmètre."
-provenance_note: "Point d’ancrage interne du curriculum, pas certification des versions, prix, APIs, normes ou pratiques externes. Toute affirmation externe évolutive non reliée à une source primaire reste à vérifier avant réutilisation."
+source_scope: "Rôle pédagogique de Getting Started et cohérence avec les ressources internes du module. Les versions d’outils sont définies dans 02-install.md et doivent être vérifiées séparément."
+provenance_note: "Ce fichier explique pourquoi le module existe. Il ne certifie pas les versions des outils, leur sécurité, ni l’exécution des installations sur chaque système."
 ---
 
-> **SCÈNE : première exécution :** tu écris une instruction dans un fichier, tu demandes à Node.js de l’exécuter et tu lis le résultat dans le terminal.
+> **Briefing Crazydevs :** avant de chercher pourquoi un programme tombe, vérifie d’abord que l’outil chargé de le lancer est bien présent. Sinon, tu risques de réparer le mauvais problème.
 
-> **Statut de pérennité :** intemporel | **évolutif** | périssable
-> Statut effectif de ce module : **évolutif**. Intemporel = mécanisme de fond (à mémoriser à vie). Évolutif = pratique métier qui bouge (relire tous les 2-3 ans). Périssable = dépend d'une version/vendor (relire tous les 12-18 mois).
+# Pourquoi Getting Started ?
 
-# Pourquoi ce dossier "getting started" ?
+Temps de lecture indicatif : 3 minutes.
 
-Temps de lecture ~2 min
+## Le vrai problème
 
-> **Durée de vie : 5+ ans.** Barème : intemporel = mécanisme de fond (runtime, mémoire, algo, architecture) ; 5+ ans = pratique métier stable ; 2-3 ans, revenir en 2028 = outils IA / stack en mouvement.
+Tu écris ton premier fichier JavaScript. Tu lances une commande. Rien ne démarre.
 
-Parce qu'un débutant peut perdre sa première séance sur un problème d'outillage plutôt que sur la programmation : Node absent, chemin mal configuré, terminal inconnu ou éditeur mal préparé. Ce dossier réduit ce risque en donnant une vérification simple à chaque étape. Aucun pourcentage d'abandon n'est avancé ici : le parcours ne dispose pas d'une mesure publiée permettant de le justifier.
+Est-ce que ton code est faux ? Est-ce que Node.js manque ? Est-ce que le terminal ne trouve pas la commande ? À ce stade, ces problèmes peuvent se ressembler, mais ils n'ont pas la même cause.
 
-## Le pari
+C'est précisément pour éviter cette confusion que le parcours commence par **Getting Started** : avant d'apprendre à construire un logiciel, tu apprends à vérifier que ta machine peut exécuter le premier exercice.
 
-Un débutant "super nul" doit pouvoir :
+## Ce que tu prépares
 
-- installer Node **22.23.4** sur Windows, macOS ou Linux ;
-- vérifier son installation avec `node -v` ;
-- ouvrir un premier fichier `.js`, le lancer, voir la sortie ;
-- comprendre ce qu'est un terminal, un shell, un dossier de projet.
+Ton environnement de travail est l'ensemble des éléments nécessaires pour réaliser une activité : ton système, ton terminal, ton éditeur et les outils demandés.
 
-En suivant d'abord les consignes fournies, puis en consultant une documentation fiable lorsqu'une étape le demande. Ne copie pas une commande que tu ne sais pas identifier.
+Quelques mots à connaître :
 
-## Ce que tu y trouveras
+- **Terminal** : l'application dans laquelle tu écris des commandes.
+- **Shell** : le programme qui interprète ces commandes, par exemple PowerShell, Bash ou zsh.
+- **Runtime** : le programme qui exécute un langage. Ici, Node.js exécute le JavaScript en dehors du navigateur.
+- **Version de référence** : la version choisie par AF pour que les exercices d'une même édition utilisent le même point de départ.
+- **Environnement reproductible** : environnement dont les outils et les étapes sont assez précisément définis pour réduire les différences entre deux exécutions. Cela ne garantit pas, à lui seul, que deux machines sont identiques.
 
-- `02-install.md` : installer uniquement Node.js pour le premier exercice, avec un parcours distinct selon le système et la méthode choisie.
-- Les hypothèses matérielles minimales (RAM, OS, réseau).
-- Une commande simple qui confirme que Node.js répond. npm et Git seront vérifiés seulement lorsqu’une activité en aura besoin.
+Tu n'as pas besoin de mémoriser ces définitions maintenant. Tu dois surtout comprendre quel élément fait quoi.
 
-## Ce que ce dossier n'est PAS
+## Pourquoi ne pas commencer directement par JavaScript ?
 
-Ce n'est pas un cours JavaScript. Ce n'est pas non plus une doc
-exhaustive de Node. C'est un tunnel : entrée = machine vierge, sortie =
-"j'ai obtenu une sortie dans mon terminal, je passe au Prologue puis aux Fundamentals".
+Parce qu'il faut pouvoir distinguer deux familles de problèmes.
 
-## Signal que tu peux quitter ce dossier
+| Ce que tu observes | Où chercher d'abord |
+|---|---|
+| La commande `node` est introuvable. | Installation ou configuration de l'environnement. |
+| Node démarre, mais signale une erreur de syntaxe. | Le fichier JavaScript et la ligne indiquée. |
+| Le programme s'exécute, mais le résultat est inattendu. | Le comportement du code et les données utilisées. |
 
-Tu sais vérifier `node -v`, créer et exécuter un fichier `.js`, puis lire une erreur simple. Retourne à `01-START_HERE.md` pour vérifier le noyau, puis ouvre le Prologue. Ne saute pas directement à Fundamentals.
+Cette séparation évite de modifier ton code quand le problème vient de l'installation, ou de réinstaller Node alors que l'erreur se trouve dans le fichier.
 
-## Signal que tu dois y rester encore un peu
-
-Une requête te renvoie une erreur que tu ne comprends pas, un chemin ne
-fonctionne pas, ou tu ne sais pas ce qu'est un shell. C'est normal. Ne
-saute pas ce dossier "pour aller au vrai contenu" : le vrai contenu ne
-tiendra pas si les fondations d'outillage sont fissurées.
-
-## Pourquoi c'est traité en tout premier
-
-Parce qu'une installation confuse peut donner l'impression que la programmation est inaccessible, alors que le problème vient seulement de l'outillage. Le parcours sépare donc la vérification de l'environnement de l'apprentissage du langage.
-
-<!-- AF-DIAGRAM:setup -->
-
-## Repère visuel utile : Environnement reproductible et livraison
+## Le parcours du premier lancement
 
 ```text
-fichier .js
-    |
-    v
-commande node
-    |
-    v
-exécution du programme
-    |
-    v
-résultat dans le terminal
+Ton fichier .js
+      |
+      v
+La commande node fichier.js
+      |
+      v
+Node.js lit et exécute le fichier
+      |
+      v
+Le terminal affiche le résultat ou une erreur
 ```
 
-<!-- AF-LESSON-PROFILE: setup -->
+Ce schéma représente un premier cycle d'exécution. Il ne décrit ni la livraison d'une application, ni son déploiement en production.
 
-## Repères de décision
+## Ce que contient ce dossier
 
-- **Pourquoi :** Un environnement non reproductible transforme un bug logiciel en chasse au trésor. Le but est que deux machines puissent exécuter le même projet avec des versions et des étapes connues.
-- **Quand l’utiliser / quand l’éviter :** Prépare ou répare l'environnement avant une modification, un onboarding ou une livraison. N'ajoute pas d'outil si une commande native et documentée suffit.
-- **Limites :** Un setup reproductible ne garantit pas que le service fonctionne en production ; il réduit seulement les différences d'environnement. Les secrets et données personnelles ne doivent jamais entrer dans le dépôt.
+- [`04-shell_survival.md`](04-shell_survival.md) : apprendre à te repérer dans le terminal et à te déplacer entre les dossiers.
+- [`02-install.md`](02-install.md) : installer la version Node.js retenue pour cette édition d'AF et vérifier que la commande fonctionne. La version de référence est définie dans ce guide et dans les fichiers de configuration concernés. Ne la change pas seul pour suivre un numéro plus récent.
+- [`03-day_one.md`](03-day_one.md) : créer et exécuter ton premier fichier, observer une erreur simple, la corriger et vérifier le résultat.
+- [`01-START_HERE.md`](01-START_HERE.md) : suivre l'ordre du parcours et retrouver les critères de sortie du noyau.
 
-## Mécanisme : la version sans magie
+Git, les gestionnaires de paquets, Docker, les dépendances d'un projet et le déploiement ne sont pas nécessaires pour ce premier lancement. Tu les apprendras lorsque la progression en aura besoin. Installer des outils « au cas où » ajoute des causes possibles de panne sans t'aider à réaliser le premier exercice.
 
-Node.js lit et exécute le fichier JavaScript. La commande `node -v` indique quelle version du runtime est disponible ; elle ne vérifie ni Git, ni les dépendances d'un projet, ni son fonctionnement complet.
+## Ce que cette étape prouve, et ce qu'elle ne prouve pas
 
-## Ancrage produit / terrain : Kintana
+Lorsque `node -v` affiche une version, cela confirme que la commande Node.js répond dans le terminal utilisé et indique la version sélectionnée. Cela ne prouve pas que Git fonctionne, que les dépendances d'un projet sont installées, que ton code est correct ou qu'une application peut être déployée.
 
-[Kintana](../../06-ANNEXES-TRANSVERSES/77-FIL-ROUGE-KINTANA/README.md) sert ici de contexte pédagogique. À ce stade, il ne faut ni cloner le projet, ni installer ses dépendances : on vérifie seulement que la machine sait lancer Node.js.
+La vérification de `node -v` est expliquée et réalisée dans [`02-install.md`](02-install.md). Elle constitue un contrôle de l'environnement, pas une preuve de maîtrise de JavaScript.
 
-**À observer :** la version réellement affichée par `node -v`. Cette sortie confirme le runtime sélectionné ; elle ne prouve pas qu'une application complète fonctionne.
+## Repère Kintana
 
-## Mission utile : vérifier le runtime
+[Kintana](../../06-ANNEXES-TRANSVERSES/77-FIL-ROUGE-KINTANA/README.md) est un cas d'étude fictif utilisé dans plusieurs parties d'AF (un même système sert de contexte pour observer différents problèmes d'ingénierie).
 
-Lance `node -v` dans ton terminal et recopie la sortie dans ton journal d'apprentissage. Explique en une phrase ce que cette commande confirme et ce qu'elle ne confirme pas.
+À cette étape, Kintana sert uniquement de repère. Tu n'as pas à cloner son dépôt, installer ses dépendances ou développer une fonctionnalité pour terminer Getting Started.
 
-**Livrable :** la sortie réelle de `node -v` et une phrase d'explication.
+## Ta sortie de module
 
-**Critères d’acceptation :** la version est visible ; tu sais que cette commande affiche la version de Node.js et ne vérifie ni Git, ni les dépendances, ni le déploiement d'un projet.
+Ce fichier explique la raison du départ. **Il ne crée pas une gate supplémentaire** (une condition de passage en plus).
 
-**Transfert obligatoire :** relance la même commande après avoir changé de dossier. La version de Node ne doit pas être confondue avec le contenu du dossier courant.
+Les critères de sortie sont ceux de [`01-START_HERE.md`](01-START_HERE.md) : savoir te déplacer dans le terminal, vérifier Node.js, créer et exécuter un fichier `.js`, repérer une erreur de syntaxe simple, la corriger et vérifier que le programme fonctionne ensuite.
+
+Si l'installation bloque, retourne à [`02-install.md`](02-install.md). Si le premier fichier ne fonctionne pas, reprends [`03-day_one.md`](03-day_one.md) et observe le message exact avant de changer quoi que ce soit.
+
+**L'objectif n'est pas d'installer dix outils. C'est de retirer les obstacles inutiles pour que ton premier vrai problème soit un problème de programmation, pas une chasse au terminal.**
