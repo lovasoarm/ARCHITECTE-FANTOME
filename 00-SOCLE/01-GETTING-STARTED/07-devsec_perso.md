@@ -1,6 +1,6 @@
 ---
 stability: perissable
-perishability_id: PER-0119
+perishability_id: PER-0120
 acte: sécuriser
 cognitive_level: L2
 perturbation_modes: [fausse_piste, preuve_partielle]
@@ -14,7 +14,7 @@ source_url: "https://docs.github.com/en/authentication/securing-your-account-wit
 review_interval: "3 mois"
 review_due: "2027-03-01"
 source_scope: "Principes de sécurité personnelle, authentification GitHub, clés SSH, règles Git ignore et réponse initiale à une fuite de secret. Les réglages et disponibilités propres aux fournisseurs doivent être revérifiés au moment de leur utilisation."
-provenance_note: "V1, 2026-12-01 : revue ciblée de documentation primaire GitHub et Git. Cette revue confirme les principes et procédures cités dans les liens de référence ; elle ne certifie pas les réglages d'un compte personnel, la sécurité d'un poste ni l'exécution de services distants."
+provenance_note: "V1.1, 2026-12-01 : attribution d'un identifiant de maintenance unique dans le module et sécurisation du laboratoire Bash pour éviter l'écrasement et la fermeture du shell interactif. Cette revue confirme les principes et procédures cités dans les liens de référence ; elle ne certifie pas les réglages d'un compte personnel, la sécurité d'un poste ni l'exécution de services distants."
 canonical_resource: null
 source_access_status: "PRIMARY_DOCUMENTATION_RETRIEVED_2026-12-01"
 claim_alignment_status: "SCOPED_CLAIMS_CHECKED_AGAINST_PRIMARY_SOURCES_2026-12-01"
@@ -198,22 +198,17 @@ Depuis un répertoire où tu peux créer des fichiers :
 ```bash
 lab='scratch/devsec-lab'
 if [ -e "$lab" ]; then
-  echo "Le dossier existe déjà. Choisis un autre nom pour ne rien écraser."
-  exit 1
+  printf '%s\n' "Le dossier '$lab' existe déjà. Choisis un autre nom pour ne rien écraser." >&2
+else
+  mkdir -p "$lab" &&
+  cd "$lab" &&
+  git init &&
+  printf '%s\n' 'PAYMENT_API_TOKEN=DEMO_ONLY_NOT_A_SECRET' > .env &&
+  printf '%s\n' 'PAYMENT_API_TOKEN=replace-me' > .env.example &&
+  printf '%s\n' '/.env' '/.env.*' '!/.env.example' > .gitignore &&
+  git check-ignore -v -- .env .env.local &&
+  git status --short
 fi
-mkdir -p "$lab"
-cd "$lab"
-git init
-printf 'PAYMENT_API_TOKEN=DEMO_ONLY_NOT_A_SECRET\n' > .env
-printf 'PAYMENT_API_TOKEN=replace-me\n' > .env.example
-cat > .gitignore <<'EOF'
-/.env
-/.env.*
-!/.env.example
-EOF
-
-git check-ignore -v -- .env .env.local
-git status --short
 ```
 
 ### PowerShell

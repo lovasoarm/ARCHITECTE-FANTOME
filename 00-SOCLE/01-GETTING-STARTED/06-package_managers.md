@@ -14,7 +14,7 @@ source_type: primary
 source_url: https://docs.npmjs.com/cli/v10/commands/npm-ci/
 review_interval: "3 mois"
 review_due: "2027-03-01"
-source_scope: "Documentation officielle npm CLI v10 pour npm install, npm ci, package.json et npm audit ; documentation officielle Zod pour safeParse ; documentation officielle pnpm et Bun pour leurs lockfiles et installations reproductibles ; archive Node.js 22.23.4 utilisée comme runtime de référence AF. Les commandes et le scénario Zod sont conçus pour ce périmètre. Cette revue ne certifie pas toutes les versions de gestionnaires, tous les systèmes d'exploitation, ni chaque dépendance disponible dans les registres."
+source_scope: "Documentation officielle npm CLI v10 pour npm install, npm ci, package.json et npm audit ; documentation officielle Zod pour safeParse ; documentation officielle pnpm et Bun pour leurs lockfiles et installations reproductibles ; archive Node.js 22.23.5 utilisée comme runtime de référence de cette édition AF. Les commandes et le scénario Zod sont conçus pour ce périmètre. Cette revue ne certifie pas toutes les versions de gestionnaires, tous les systèmes d'exploitation, ni chaque dépendance disponible dans les registres."
 provenance_note: "V6.5, 2026-12-01 : revue ciblée de la leçon, de ses responsabilités dans Getting Started, des références officielles et de la cohérence avec 02-install.md, 05-git_101.md, 07-devsec_perso.md et 08-PACKAGE_JSON_README.md. La syntaxe JavaScript a été contrôlée ; l'installation réelle de Zod et l'exécution du scénario n'ont pas pu être achevées dans l'environnement de revue, car l'accès au registre npm a expiré. Ne pas interpréter cette revue comme une exécution du laboratoire ni comme une validation multi-plateforme indépendante."
 canonical_resource: null
 source_access_status: "SOURCE_PUBLISHER_AND_CONTENT_SCOPE_RETRIEVED_OR_CORROBORATED_2026-12-01"
@@ -23,7 +23,7 @@ source_review_status: "SCOPED_REFERENCE_REVIEW_COMPLETE_2026-12-01"
 claim_reviewed_on: "2026-12-01"
 ---
 
-# 06 : Package managers : installer des dépendances sans perdre le contrôle
+# 05 : Package managers : installer des dépendances sans perdre le contrôle
 
 Temps de lecture : environ 12 à 15 min. Temps de pratique : environ 15 à 20 min.
 
@@ -429,7 +429,7 @@ Cet ancrage est un contexte pédagogique. **Il ne demande pas d'installer Kintan
 
 ## Sources officielles consultées le 1er décembre 2026
 
-- [Node.js 22.23.4 : archive et runtime de référence AF](https://nodejs.org/en/download/archive/v22.23.4)
+- [Node.js 22.23.5 : archive et runtime de référence de cette édition AF](https://nodejs.org/en/download/archive/v22.23.5)
 - [npm CLI v10 : `npm install`](https://docs.npmjs.com/cli/v10/commands/npm-install/)
 - [npm CLI v10 : `npm ci`](https://docs.npmjs.com/cli/v10/commands/npm-ci/)
 - [npm CLI v10 : `npm init`](https://docs.npmjs.com/cli/v10/commands/npm-init/)

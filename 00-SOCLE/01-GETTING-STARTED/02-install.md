@@ -51,7 +51,7 @@ Si VS Code est déjà installé, ne le réinstalle pas. Un autre éditeur de tex
 
 ## 2. Version Node.js retenue par AF
 
-AF conserve la branche **Node.js 22** pour cette édition, mais utilise désormais son correctif **22.23.5**. Cette version a été publiée le **11 novembre 2026** dans une mise à jour de sécurité qui corrige notamment plusieurs vulnérabilités de niveau élevé. Installer 22.23.4 aujourd'hui laisserait donc de côté ce correctif.
+AF conserve la branche **Node.js 22** pour cette édition, mais utilise désormais son correctif **22.23.5**. Cette version a été publiée le **11 novembre 2026** dans une mise à jour de sécurité qui corrige notamment plusieurs vulnérabilités de niveau élevé. Installer un correctif antérieur laisserait donc de côté cette mise à jour de sécurité.
 
 Au 1er décembre 2026, Node 22.x et 24.x sont en **Maintenance LTS** (ils reçoivent surtout des corrections importantes et de sécurité), tandis que Node 26.x est en **Active LTS** (il reçoit aussi des évolutions jugées compatibles). La dernière version publiée de la branche 26 est 26.13.1, publiée le 11 novembre 2026. AF ne bascule pas automatiquement sur Node 26 : changer de branche majeure peut modifier le comportement des outils et des projets, et cette compatibilité doit être testée avant d'être annoncée.
 

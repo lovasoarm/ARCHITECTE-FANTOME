@@ -4,26 +4,26 @@ perishability_id: PER-0004
 stability: perissable
 route: survie
 acte: comprendre
-source_verified_on: "2026-11-03"
+source_verified_on: "2026-12-01"
 freshness_status: "verified_reference"
 source_type: primary
-source_url: https://nodejs.org/en/download/archive/v22.23.4
-review_interval: "6 mois"
-review_due: "2027-05-03"
-source_scope: "Documentation officielle ou source primaire consultée en rapport avec « Lis-moi avant de coder ». La référence soutient le concept/version explicitement indiqué dans cette ressource ; ce statut ne certifie pas chaque phrase, chaque snippet ni l'exécution locale. Les affirmations empiriques et les API versionnées restent limitées au scope ci-dessous."
-provenance_note: "V6.4, 2026-11-03 : revue de référence réalisée. Statut « verified_reference » limité au périmètre indiqué ; il ne vaut ni revue exhaustive ligne par ligne, ni exécution de code, ni revue experte indépendante. Pour les informations volatiles, reconsulter la source à l'échéance ou avant toute décision."
+source_url: https://nodejs.org/en/download/archive/v22.23.5
+review_interval: "1 mois"
+review_due: "2027-01-01"
+source_scope: "Référence officielle Node.js 22.23.5 et calendrier des branches Node.js consultés le 1er décembre 2026 pour confirmer le runtime retenu et son statut de support. Le contrôle croisé de l'archive AF complète de référence du 1er décembre 2026 confirme que son .nvmrc racine contient aussi 22.23.5. Cette revue ne certifie pas l'exécution des installateurs sur tous les systèmes."
+provenance_note: "V6.7, 2026-12-01 : correction des priorités long terme et de deux accents ; contrôle croisé de l'archive AF complète de référence confirmant que le .nvmrc racine vaut 22.23.5, comme le guide et engines.node du sandbox. Le .nvmrc n'est pas inclus dans cette archive partielle : refaire ce contrôle si le dossier est intégré à une autre révision du dépôt. Cette revue ne vaut ni exécution des installateurs sur tous les systèmes ni revue experte indépendante."
 canonical_resource: null
-source_access_status: "SOURCE_PUBLISHER_AND_CONTENT_SCOPE_RETRIEVED_OR_CORROBORATED_2026-11-03"
-claim_alignment_status: "OFFICIAL_SOURCE_IDENTITY_AND_CONCEPT_SCOPE_CONFIRMED_2026-11-03"
-source_review_status: "SCOPED_REFERENCE_REVIEW_COMPLETE_2026-11-03"
-claim_reviewed_on: "2026-11-03"
+source_access_status: "NODE_22_23_5_OFFICIAL_RELEASE_AND_RELEASE_SCHEDULE_RETRIEVED_2026-12-01"
+claim_alignment_status: "RUNTIME_VERSION_SUPPORT_STATUS_AND_PARENT_NVMRC_ALIGNMENT_CONFIRMED_2026-12-01"
+source_review_status: "SCOPED_RUNTIME_REFERENCE_REVIEW_COMPLETE_2026-12-01"
+claim_reviewed_on: "2026-12-01"
 ---
 
 # Lis-moi avant de coder
 
 Temps de lecture ~2 min
 
-Ce dossier est un **module de mise en route**, pas une lecon de code.
+Ce dossier est un **module de mise en route**, pas une leçon de code.
 Le premier clic est **`01-START_HERE.md`**. Le document `01A-00-why-getting-started.md` vient juste après pour expliquer la logique de ce palier.
 
 Raisons :
@@ -37,7 +37,7 @@ Raisons :
 1. `01-START_HERE.md` : porte d'entrée et ordre du premier passage.
 2. `01A-00-why-getting-started.md` : pourquoi cette mise en route et ce qu'elle prépare.
 3. `04-shell_survival.md` : ouvrir le terminal, repérer le dossier courant et apprendre les commandes de navigation utiles. Les commandes dangereuses sont à observer, jamais à lancer sur ta machine.
-4. `02-install.md` : installer Node.js et ouvrir son éditeur. La référence documentaire AF est Node.js `22.23.4` (également déclarée dans `.nvmrc` et les `engines` du sandbox). Suis la version demandée par l'activité ; cette référence n'est pas une preuve que chaque projet a été exécuté ici.
+4. `02-install.md` : installer Node.js et ouvrir son éditeur. La référence de cette édition est Node.js `22.23.5`, déclarée dans le guide d'installation et dans `engines.node` du sandbox (`>=22.23.5 <23`). Le `.nvmrc` se trouve à la racine du dépôt complet et n'est pas inclus dans cette archive de module. Le contrôle croisé de l'archive AF complète de référence du 1er décembre 2026 confirme qu'il contient aussi `22.23.5` ; refais cette vérification si tu intègres ce dossier dans une autre révision du dépôt. Ce ZIP partiel, pris isolément, ne permet pas de certifier cette valeur.
 5. `03-day_one.md` : créer un fichier JavaScript, l'exécuter, observer une erreur de syntaxe et la corriger.
 
 ## Références à ouvrir au moment utile
@@ -61,7 +61,7 @@ Git et les gestionnaires de paquets se valident séparément, juste avant la pre
 
 Ensuite, direction le [Prologue](../02-PROLOGUE/README.md). Il conduit au [Référentiel](../03-REFERENTIEL/README.md), puis à Fundamentals : ne saute pas ces étapes de mise en contexte et de construction des repères.
 
-## Ce module reutilise
+## Ce module réutilise
 
 Rien (c'est le point d'entrée).
 
@@ -72,6 +72,7 @@ Rien (c'est le point d'entrée).
 - [`00-PREREQUIS.md`](00-PREREQUIS.md) : auto-test d'entrée ; aucun acquis n'est attendu au départ.
 - [`95-challenge.md`](95-challenge.md) : vérification facultative du noyau, à utiliser après le premier passage si tu souhaites une seconde vérification. Elle ne crée pas une gate supplémentaire.
 - [`90-grimoire.md`](90-grimoire.md) : référence à consulter au besoin, sans mémorisation préalable.
+- [`98-FUNDAMENTAL-FIELD-PRACTICE.md`](98-FUNDAMENTAL-FIELD-PRACTICE.md) : trame de pratique facultative ; l’exercice guidé est local et vérifiable, les cadres HTTP/SQL attendent les modules correspondants. Ce document ne crée aucune gate.
 
 <!-- PIECES-MODULE:fin -->
 
@@ -95,6 +96,7 @@ Rien (c'est le point d'entrée).
 - [Challenge : `01-GETTING-STARTED`](95-challenge.md)
 - [Grimoire : `01-GETTING-STARTED`](90-grimoire.md)
 - [`97-CHECKPOINT-PACK/`](97-CHECKPOINT-PACK/README.md) : pack de vérification facultatif et différé ; il ne bloque ni le premier exercice ni la sortie du noyau de démarrage.
+- [98 : Fundamental Field Practice](98-FUNDAMENTAL-FIELD-PRACTICE.md) : trame complémentaire facultative, sans gate.
 
 <!-- CONTENU-DOSSIER:fin -->
 
@@ -104,8 +106,8 @@ Rien (c'est le point d'entrée).
 
 Le module utilise le cas d’étude pédagogique commun [Kintana](../../06-ANNEXES-TRANSVERSES/77-FIL-ROUGE-KINTANA/README.md) uniquement comme contexte illustratif. La seule pratique requise est le premier cycle local déjà décrit dans `03-day_one.md` : écrire → exécuter → observer → corriger. Il ne faut ni installer Kintana, ni cloner un dépôt, ni produire un livrable métier, ni ouvrir un compte. Les éventuelles missions Kintana sont des approfondissements séparés, différés et soumis à leurs propres prérequis.
 
-## Sources techniques vérifiées : 1er novembre 2026
+## Sources techniques vérifiées : 1er décembre 2026
 
 - [Node.js : calendrier et statuts des versions](https://nodejs.org/en/about/previous-releases) : statut LTS de la branche 22 et distinction entre versions Current, LTS et Alpha.
-- [Archive officielle Node.js 22.23.4](https://nodejs.org/en/download/archive/v22.23.4) : archive de référence utilisée par AF ; vérifier la version demandée par l'activité et ne pas remplacer le pin du dépôt sans décision de maintenance.
-- [Publication officielle Node.js 22.23.4](https://nodejs.org/en/blog/release/v22.23.4) : publication de sécurité du 21 octobre 2026.
+- [Archive officielle Node.js 22.23.5](https://nodejs.org/en/download/archive/v22.23.5) : version de référence de cette édition, publiée le 11 novembre 2026 dans une mise à jour de sécurité.
+- [Publication officielle Node.js 22.23.5](https://nodejs.org/en/blog/release/v22.23.5) : publication de sécurité du 11 novembre 2026.

@@ -101,12 +101,12 @@ Ces priorités sont des repères pédagogiques. Elles ne remplacent pas les stat
 
 | Ressource / compétence | Importance pour le GOD OBJECTIF | Priorité maintenant | Profondeur attendue |
 |---|---|---|---|
-| Navigation dans le terminal | P2 | P1 | Appliquer avec guide, puis refaire seul les quatre gestes essentiels. |
+| Navigation dans le terminal | P1 | P1 | Appliquer avec guide, puis refaire seul les quatre gestes essentiels. |
 | Node.js et environnement | P3 | P1 | Installer avec le guide, vérifier la version et comprendre le rôle du runtime. |
 | Premier cycle de debugging | P1 | P1 | Exécuter, observer une erreur, la corriger et expliquer le résultat. |
-| Git | P2 | P4 | Apprendre le cycle local avant une activité qui l'exige. |
-| Gestionnaires de paquets | P2 | P4 | Comprendre leur rôle et savoir installer les dépendances d'un projet lorsqu'il le demande. |
-| Sécurité personnelle | P2 | P4 | Étudier avant de manipuler des comptes professionnels, des clés ou des secrets réels. |
+| Git | P1 | P4 | Apprendre le cycle local avant une activité qui l'exige. |
+| Gestionnaires de paquets | P1 | P4 | Comprendre leur rôle et savoir installer les dépendances d'un projet lorsqu'il le demande. |
+| Sécurité personnelle | P1 | P4 | Étudier avant de manipuler des comptes professionnels, des clés ou des secrets réels. |
 | `package.json` | P3 | P4 | Comprendre les principaux champs lorsqu'un projet utilise ce fichier. |
 | Challenge 95 | P4 | P4 | Auto-vérification facultative après le premier passage. |
 | Checkpoint Pack 97 | P4 | P4 | Vérification complémentaire différée, sans gate supplémentaire. |
@@ -119,7 +119,9 @@ Ces priorités sont des repères pédagogiques. Elles ne remplacent pas les stat
 - « Priorité maintenant » indique ce qui mérite réellement ton attention à l'étape actuelle.
 - « Profondeur attendue » indique jusqu'où tu dois apprendre la notion.
 
-Exemple : Git est important dans le travail logiciel, mais il ne bloque pas l'exécution de ton premier fichier JavaScript. Tu n'as donc aucune raison de l'étudier avant d'avoir terminé ton premier exercice.
+**Pourquoi ces deux colonnes diffèrent :** le terminal, Git, la gestion des dépendances et la sécurité sont des capacités fondamentales à long terme (P1 pour le GOD OBJECTIF), mais Git, les gestionnaires de paquets et la sécurité restent différés dans ce premier passage (P4 maintenant), car ils ne sont pas nécessaires pour exécuter le premier fichier JavaScript. Node.js est P1 maintenant parce que ce parcours l'utilise ; le choix de Node comme runtime précis reste P3 à long terme, car d'autres projets utilisent d'autres environnements d'exécution.
+
+Exemple : Git est fondamental dans le travail logiciel (P1 pour le GOD OBJECTIF), mais il ne bloque pas l'exécution de ton premier fichier JavaScript (P4 maintenant). Tu l'apprendras avant la première activité qui en a réellement besoin, pas avant ce premier exercice.
 
 Une ressource différée n'est pas abandonnée. Elle attend simplement le bon moment dans la progression.
 

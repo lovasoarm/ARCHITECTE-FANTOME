@@ -9,7 +9,7 @@
     "watch": "node --watch index.js"
   },
   "engines": {
-    "node": ">=22.23.4 <23",
+    "node": ">=22.23.5 <23",
     "npm": ">=10"
   }
 }

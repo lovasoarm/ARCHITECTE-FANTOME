@@ -13,8 +13,8 @@ source_type: primary
 source_url: "https://docs.npmjs.com/cli/v10/configuring-npm/package-json/"
 review_interval: "3 mois"
 review_due: "2027-03-01"
-source_scope: "Lecture des champs réellement présents dans le package.json du sandbox Getting Started, interprétation des scripts npm, distinction avec le README et conventions Node.js 22.23.4. Les versions et liens de documentation doivent être revérifiés lors d'une mise à jour du runtime AF."
-provenance_note: "V7.0, 2026-12-01 : revue ciblée de la documentation npm 10 et Node.js versionnée, inspection du package.json, de index.js et de tests/index.test.js de l'archive. Les commandes de lecture, npm test et npm start ont été exécutées avec Node.js 22.16.0 / npm 10.9.2 ; cet environnement est inférieur au minimum engines du sandbox (22.23.4), donc il ne valide pas la conformité au runtime de référence. Aucune installation de dépendance ni publication n'a été réalisée."
+source_scope: "Lecture des champs réellement présents dans le package.json du sandbox Getting Started, interprétation des scripts npm, distinction avec le README et conventions Node.js 22.23.5. Les versions et liens de documentation doivent être revérifiés lors d'une mise à jour du runtime AF."
+provenance_note: "V7.1, 2026-12-01 : alignement du manifeste sandbox, des exemples engines, du pin documentaire et des liens vers la documentation Node.js 22.23.5. Les commandes de lecture, npm test et npm start ont été exécutées avec Node.js 22.16.0 / npm 10.9.2 ; cet environnement est inférieur au minimum engines du sandbox (22.23.5), donc il ne valide pas la conformité au runtime de référence. Le .nvmrc à la racine du dépôt et l'annexe centrale ne sont pas inclus dans cette archive. Aucune installation de dépendance ni publication n'a été réalisée."
 canonical_resource: null
 source_access_status: "PRIMARY_DOCUMENTATION_RETRIEVED_2026-12-01"
 claim_alignment_status: "SCOPED_CLAIMS_CHECKED_AGAINST_PRIMARY_SOURCES_2026-12-01"
@@ -62,7 +62,7 @@ Voici le manifeste présent dans ce dossier AF :
     "watch": "node --watch index.js"
   },
   "engines": {
-    "node": ">=22.23.4 <23",
+    "node": ">=22.23.5 <23",
     "npm": ">=10"
   }
 }
@@ -126,20 +126,20 @@ Dans le manifeste :
 
 ```json
 "engines": {
-  "node": ">=22.23.4 <23",
+  "node": ">=22.23.5 <23",
   "npm": ">=10"
 }
 ```
 
 Cette plage signifie :
 
-- Node doit être au moins en `22.23.4` ;
+- Node doit être au moins en `22.23.5` ;
 - la version doit rester inférieure à `23.0.0` ;
 - npm doit être en version `10` ou supérieure.
 
-La plage Node accepte donc `22.23.5`, mais aussi une version ultérieure de la branche 22 qui respecte la borne. Elle n'est pas un verrouillage sur un seul correctif.
+La plage Node accepte donc `22.23.5`, ainsi que les versions ultérieures de la branche 22 qui respectent la borne. Elle n'est pas un verrouillage sur un seul correctif.
 
-Le fichier [`.nvmrc`](../../.nvmrc) joue un autre rôle : il indique une version précise à un gestionnaire de versions compatible. Dans l'archive AF examinée, il contient `22.23.4`.
+Le fichier [`.nvmrc`](../../.nvmrc) joue un autre rôle : il indique une version précise à un gestionnaire de versions compatible. Il se trouve à la racine du dépôt complet et n'est pas inclus dans cette archive de module. Pour cette édition, il doit contenir `22.23.5`, mais sa valeur n'a pas pu être contrôlée à partir de ce ZIP.
 
 | Élément          | Rôle                                                                                   |
 | ---------------- | -------------------------------------------------------------------------------------- |
@@ -149,7 +149,7 @@ Le fichier [`.nvmrc`](../../.nvmrc) joue un autre rôle : il indique une version
 
 Ni `.nvmrc` ni `engines` n'installent Node à eux seuls. Et `engines` est généralement une indication : npm peut afficher un avertissement plutôt que bloquer, sauf configuration stricte (`engine-strict`).
 
-> **Point de maintenance AF : 1er décembre 2026 :** l'archive épingle encore Node `22.23.4` dans `.nvmrc`. Le correctif de sécurité `22.23.5` de la même branche a été publié le 11 novembre 2026. `engines` accepte déjà cette version, mais le pin `.nvmrc` ne l'a pas encore adoptée. Cette mise à jour doit être décidée et appliquée de façon cohérente dans le dépôt (runtime, installation, références et tests), pas dans cette seule fiche. Voir la [publication Node.js 22.23.5](https://nodejs.org/en/blog/release/v22.23.5).
+> **Point de maintenance AF : 1er décembre 2026 :** le guide d'installation et le `package.json` de ce module sont désormais alignés sur Node `22.23.5`. Cette version est le correctif de sécurité publié le 11 novembre 2026. Le `.nvmrc` et l'annexe centrale de version se trouvent hors de cette archive : ils doivent être alignés sur `22.23.5` dans le dépôt complet avant intégration. Ne considère pas ce contrôle externe comme réalisé par la lecture de ce ZIP. Voir la [publication Node.js 22.23.5](https://nodejs.org/en/blog/release/v22.23.5).
 
 ## 5. Ce qu'un bon `README.md` doit permettre
 
@@ -206,7 +206,7 @@ Cette vérification est une pratique guidée facultative. Elle ne crée pas une 
 | Vérifier les commandes disponibles et un test                               | P2 : important à savoir appliquer    | Appliquer avec guide                                               |
 | Lire les champs avancés (`exports`, `workspaces`, `peerDependencies`, etc.) | P4 : complémentaire ou différé       | Reconnaître leur existence et consulter la documentation au besoin |
 
-**Pour le GOD OBJECTIF :** savoir lire le manifeste et la documentation d'un dépôt est une compétence récurrente d'ingénierie. Tu dois pouvoir évaluer comment un projet se lance, se teste et déclare ses contraintes.
+**Pour le GOD OBJECTIF :** savoir lire le manifeste et la documentation d'un dépôt est une compétence récurrente d'ingénierie. La capacité générale est durable ; les champs précis de `package.json` appartiennent à l'écosystème Node.js. Pour cette ressource, l'importance à long terme est P3 (à comprendre et reconnaître), puis la lecture et l'application deviennent P2 lorsqu'un projet Node l'exige.
 
 **Pour maintenant :** cette ressource est une référence facultative de Getting Started, à ouvrir lorsqu'un projet Node possède un `package.json`. Elle n'est pas un prérequis du premier exercice JavaScript et ne crée aucune gate.
 
@@ -220,9 +220,9 @@ Documentation consultée le 1er décembre 2026 :
 
 - [npm CLI 10 : `package.json`](https://docs.npmjs.com/cli/v10/configuring-npm/package-json/) : champs `private`, `type`, `scripts` et `engines`.
 - [npm CLI 10 : scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts/) : commandes `npm start`, `npm test` et `npm run <nom>`.
-- [Node.js v22.23.4 : Packages](https://nodejs.org/docs/v22.23.4/api/packages.html) : portée du champ `type`, `.mjs` et `.cjs`.
-- [Node.js v22.23.4 : Test runner](https://nodejs.org/docs/v22.23.4/api/test.html) : découverte et exécution des tests avec `node --test`.
-- [Node.js v22.23.4 : CLI](https://nodejs.org/docs/v22.23.4/api/cli.html) : option `--watch`.
+- [Node.js v22.23.5 : Packages](https://nodejs.org/docs/v22.23.5/api/packages.html) : portée du champ `type`, `.mjs` et `.cjs`.
+- [Node.js v22.23.5 : Test runner](https://nodejs.org/docs/v22.23.5/api/test.html) : découverte et exécution des tests avec `node --test`.
+- [Node.js v22.23.5 : CLI](https://nodejs.org/docs/v22.23.5/api/cli.html) : option `--watch`.
 - [Node.js 22.23.5 : publication de sécurité du 11 novembre 2026](https://nodejs.org/en/blog/release/v22.23.5) : suivi du correctif postérieur au pin de l'archive.
 
 Les champs et commandes sont stables dans leur rôle, mais les versions, options et politiques de support peuvent évoluer. Revalide les références lors d'une mise à jour du runtime AF ou avant de copier une procédure dans un nouveau projet.
@@ -231,4 +231,4 @@ Les champs et commandes sont stables dans leur rôle, mais les versions, options
 
 Le `package.json`, `index.js` et `tests/index.test.js` proviennent du sandbox réel de l'archive. Les commandes suivantes ont été exécutées avec **Node.js `22.16.0` et npm `10.9.2`** : `npm pkg get`, `npm run`, `npm test` et `npm start` ont réussi ; `npm run watch` a démarré et affiché le message attendu avant son arrêt contrôlé.
 
-Cette exécution confirme le comportement observé, mais **ne valide pas le minimum `engines.node >=22.23.4`**, car le runtime de test était plus ancien. Aucun `npm install`, téléchargement de dépendance, accès distant ou changement du projet n'a été effectué.
+Cette exécution confirme le comportement observé, mais **ne valide pas le minimum `engines.node >=22.23.5`**, car le runtime de test était plus ancien. Aucun `npm install`, téléchargement de dépendance, accès distant ou changement du projet n'a été effectué.

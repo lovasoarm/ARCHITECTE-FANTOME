@@ -15,7 +15,7 @@ source_url: https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the
 review_interval: "3 mois"
 review_due: "2027-03-01"
 source_scope: "Références officielles consultées le 1er décembre 2026 pour l'exécution d'un fichier JavaScript avec Node.js et les commandes de création de dossier/fichier utilisées dans cette leçon. La version Node demandée reste celle déclarée par la politique de cette édition AF dans 02-install.md et 06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md. Ce périmètre ne certifie pas chaque éditeur, distribution Linux ou poste utilisateur."
-provenance_note: "V6.5, 2026-12-01 : revue ciblée des consignes, des références et de la cohérence avec le noyau Getting Started. Les commandes Bash ont été exécutées dans un environnement local ; les commandes PowerShell ont été vérifiées contre la documentation Microsoft, sans prétendre à une exécution sur toutes les versions de Windows. Cette revue ne vaut pas validation experte indépendante ni test multi-plateforme exhaustif."
+provenance_note: "V6.6, 2026-12-01 : alignement du contrôle Node.js sur 22.23.5 et ajout de garde-fous anti-écrasement pour le dossier et le fichier du premier exercice. Les commandes Bash ont été exécutées dans un environnement local ; les commandes PowerShell ont été relues contre la documentation Microsoft, mais PowerShell n'est pas disponible pour une exécution ici. Cette revue ne vaut pas validation experte indépendante ni test multi-plateforme exhaustif."
 canonical_resource: null
 source_access_status: "SOURCE_PUBLISHER_AND_CONTENT_SCOPE_RETRIEVED_OR_CORROBORATED_2026-12-01"
 claim_alignment_status: "OFFICIAL_SOURCE_IDENTITY_AND_CONCEPT_SCOPE_CONFIRMED_2026-12-01"
@@ -68,7 +68,7 @@ Dans ton terminal, exécute uniquement cette commande :
 node -v
 ```
 
-La sortie attendue pour cette édition est `v22.23.4`, conformément à la référence déclarée dans `02-install.md` et `06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md`. Cette valeur est le **pin de reproductibilité de cette édition AF**, pas une affirmation qu'il s'agit de la dernière version Node.js disponible. La politique de version se maintient de façon centralisée : ne remplace pas ce numéro uniquement dans cette leçon.
+La sortie attendue pour cette édition est `v22.23.5`, conformément au guide `02-install.md`. Le pin de la racine du dépôt et la référence centrale `06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md` doivent aussi être alignés sur `22.23.5` avant l'intégration complète du module. Cette valeur est le **pin de reproductibilité de cette édition AF**, pas une affirmation qu'il s'agit de la dernière version Node.js disponible. Ne modifie pas ce numéro isolément dans cette leçon.
 
 Si la commande échoue ou affiche une autre version, arrête-toi ici et corrige l'installation avant de continuer. Tu n'as pas besoin de vérifier `npm -v` ni `git --version` aujourd'hui.
 
@@ -82,31 +82,38 @@ C'est volontairement petit : on apprend à exécuter et vérifier du code, pas �
 
 Utilise **un seul** des deux parcours ci-dessous. Les commandes sont séparées exprès : exécute-les une par une, dans l'ordre. Ne colle pas tout le bloc d'un coup.
 
-Avant la première commande, place-toi dans le dossier où tu souhaites conserver tes exercices. La commande suivante y créera un sous-dossier `day_one`. Si tu recommences plus tard alors que tu es déjà dans `day_one`, retourne d’abord dans son dossier parent avec `Set-Location ..` (PowerShell) ou `cd ..` (Bash / zsh).
+Avant la première commande, place-toi dans le dossier où tu souhaites conserver tes exercices, pas dans un dossier de pratique déjà créé. Si tu es déjà dans le dossier de ta précédente séance, retourne d’abord dans son dossier parent avec `Set-Location ..` (PowerShell) ou `cd ..` (Bash / zsh). Les commandes ci-dessous vérifient l'existence du dossier et du fichier avant toute écriture : si un élément existe déjà, aucun contenu n'est remplacé. Tu peux choisir un autre nom en modifiant la variable `practiceDir` ou `practice_dir` puis en conservant ce nom pour toute la séance.
 
 ### Windows : PowerShell 5.1 ou PowerShell 7
 
-**Étape 1 : crée le dossier.**
+**Étape 1 : vérifie puis crée le dossier.**
 
 ```powershell
-New-Item -ItemType Directory -Force -Path day_one
+$practiceDir = 'day_one'
+if (Test-Path -LiteralPath $practiceDir) {
+    throw "Le dossier '$practiceDir' existe déjà. Choisis un autre nom ou retourne dans le dossier parent. Aucun fichier n'a été modifié."
+}
+New-Item -ItemType Directory -Path $practiceDir | Out-Null
 ```
 
-Cette commande crée `day_one` dans le dossier courant. `-Force` évite une erreur si le dossier existe déjà.
+N'utilise pas `-Force` ici : si le dossier existe déjà, le contrôle arrête cette séquence au lieu de réutiliser silencieusement un ancien dossier.
 
 **Étape 2 : entre dans ce dossier.**
 
 ```powershell
-Set-Location day_one
+Set-Location -LiteralPath $practiceDir
 ```
 
-**Étape 3 : crée le fichier JavaScript.**
+**Étape 3 : vérifie puis crée le fichier JavaScript.**
 
 ```powershell
-Set-Content -Path kintana.js -Value 'console.log(6 + 7);' -Encoding utf8
+if (Test-Path -LiteralPath 'kintana.js') {
+    throw "Le fichier 'kintana.js' existe déjà. Renomme-le ou choisis un autre dossier. Son contenu n'a pas été remplacé."
+}
+Set-Content -LiteralPath 'kintana.js' -Value 'console.log(6 + 7);' -Encoding utf8
 ```
 
-Cette commande crée `kintana.js` et y écrit l'instruction. Si le fichier existe déjà, son contenu est remplacé.
+Le contrôle précède l'écriture. Si le fichier existe, `Set-Content` n'est pas exécuté.
 
 **Étape 4 : exécute le fichier.**
 
@@ -116,27 +123,36 @@ node .\kintana.js
 
 ### macOS / Linux : Bash ou zsh
 
-**Étape 1 : crée le dossier.**
+**Étape 1 : vérifie puis crée le dossier.**
 
 ```bash
-mkdir -p day_one
+practice_dir='day_one'
+if [ -e "$practice_dir" ]; then
+  printf '%s\n' "Le dossier '$practice_dir' existe déjà. Choisis un autre nom ou retourne dans le dossier parent. Aucun fichier n'a été modifié." >&2
+else
+  mkdir "$practice_dir"
+fi
 ```
 
-Cette commande crée `day_one`. Elle ne signale pas d'erreur si ce dossier existe déjà.
+Si le message d'existence apparaît, arrête-toi : ne lance pas l'étape suivante avec ce nom. Choisis un autre nom dans `practice_dir` puis recommence depuis le dossier parent. `mkdir` sans `-p` refuse de réutiliser silencieusement un dossier existant.
 
 **Étape 2 : entre dans ce dossier.**
 
 ```bash
-cd day_one
+cd "$practice_dir"
 ```
 
-**Étape 3 : crée le fichier JavaScript.**
+**Étape 3 : vérifie puis crée le fichier JavaScript.**
 
 ```bash
-printf '%s\n' 'console.log(6 + 7);' > kintana.js
+if [ -e 'kintana.js' ]; then
+  printf '%s\n' "Le fichier 'kintana.js' existe déjà. Renomme-le ou choisis un autre dossier. Son contenu n'a pas été remplacé." >&2
+else
+  printf '%s\n' 'console.log(6 + 7);' > 'kintana.js'
+fi
 ```
 
-Cette commande écrit l'instruction dans `kintana.js`. Le symbole `>` crée le fichier ou remplace son contenu s'il existe déjà.
+Le contrôle précède l'écriture : si le fichier existe, la redirection `>` n'est pas exécutée et son contenu reste intact.
 
 **Étape 4 : exécute le fichier.**
 
@@ -152,14 +168,14 @@ Quel que soit ton système, le terminal doit afficher :
 13
 ```
 
-Si tu obtiens autre chose, ne relance pas les commandes au hasard. Vérifie d'abord que tu es dans le dossier `day_one`, que le fichier s'appelle exactement `kintana.js` et que son contenu est bien celui indiqué.
+Si tu obtiens autre chose, ne relance pas les commandes au hasard. Vérifie d'abord que tu es dans le dossier de pratique choisi (`day_one` par défaut), que le fichier s'appelle exactement `kintana.js` et que son contenu est bien celui indiqué.
 
 ## 3. Ouvre le fichier dans ton éditeur
 
 Tu vas maintenant modifier le fichier. Il faut donc l'ouvrir dans l'éditeur où tu écris ton code.
 
-- **Avec VS Code :** dans le menu `File` / `Fichier`, choisis `Open Folder` / `Ouvrir un dossier`, puis sélectionne le dossier `day_one` que tu viens de créer. Dans l'explorateur à gauche, clique sur `kintana.js`.
-- **Avec un autre éditeur :** utilise `Open` / `Ouvrir` et sélectionne directement le fichier `kintana.js` dans le dossier `day_one`.
+- **Avec VS Code :** dans le menu `File` / `Fichier`, choisis `Open Folder` / `Ouvrir un dossier`, puis sélectionne le dossier de pratique que tu viens de créer (`day_one` par défaut). Dans l'explorateur à gauche, clique sur `kintana.js`.
+- **Avec un autre éditeur :** utilise `Open` / `Ouvrir` et sélectionne directement le fichier `kintana.js` dans le dossier de pratique choisi.
 
 Vérifie que le fichier contient exactement :
 
@@ -179,7 +195,7 @@ Dans `kintana.js`, remplace temporairement le contenu par :
 console.log(6 + );
 ```
 
-Enregistre le fichier. Reviens dans le terminal, toujours placé dans `day_one`, puis relance la commande adaptée à ton système :
+Enregistre le fichier. Reviens dans le terminal, toujours placé dans le dossier de pratique choisi, puis relance la commande adaptée à ton système :
 
 **PowerShell :**
 

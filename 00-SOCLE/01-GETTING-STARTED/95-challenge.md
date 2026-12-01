@@ -41,7 +41,7 @@ Tu dois avoir terminé le premier cycle de [`03-day_one.md`](03-day_one.md) et c
 
 ## 3. Prépare le contrôle local
 
-Choisis un seul parcours. Exécute les commandes une par une. Si le dossier `gs-path-challenge` existe déjà, ne l'écrase pas : choisis un autre nom et remplace-le dans toutes les commandes suivantes.
+Choisis un seul parcours. Exécute les commandes une par une. Si le dossier `gs-path-challenge` existe déjà, ne l'écrase pas : remplace sa valeur dans la variable du parcours choisi (`$challengeDir` ou `challenge_dir`) puis conserve cette valeur pour toutes les commandes suivantes. Le contrôle affiche un message ou arrête la séquence sans fermer ton terminal.
 
 ### Windows : PowerShell
 
@@ -64,17 +64,17 @@ Depuis ton dossier personnel de pratique :
 ```bash
 challenge_dir='gs-path-challenge'
 if [ -e "$challenge_dir" ]; then
-  printf '%s\n' 'Ce dossier existe déjà. Choisis un autre nom pour ne rien écraser.'
-  exit 1
+  printf '%s\n' 'Ce dossier existe déjà. Choisis un autre nom pour ne rien écraser.' >&2
+else
+  mkdir "$challenge_dir" &&
+  printf '%s\n' 'console.log("Kintana : contrôle local prêt");' > "$challenge_dir/health-check.js" &&
+  cd "$challenge_dir"
 fi
-mkdir "$challenge_dir"
-printf '%s\n' 'console.log("Kintana : contrôle local prêt");' > "$challenge_dir/health-check.js"
-cd "$challenge_dir"
 ```
 
 ## 4. Exécute depuis le bon dossier
 
-Tu es maintenant dans `gs-path-challenge`. Lance :
+Tu es maintenant dans le dossier de challenge choisi (`gs-path-challenge` par défaut). Lance :
 
 **PowerShell :**
 
@@ -139,13 +139,13 @@ Ici, utilise la deuxième solution :
 **PowerShell :**
 
 ```powershell
-node .\gs-path-challenge\health-check.js
+node ".\$challengeDir\health-check.js"
 ```
 
 **Bash / zsh :**
 
 ```bash
-node ./gs-path-challenge/health-check.js
+node "./$challenge_dir/health-check.js"
 ```
 
 Tu dois retrouver :
@@ -158,9 +158,9 @@ Kintana : contrôle local prêt
 
 Réponds avec tes propres mots, sans recopier la correction :
 
-1. Pourquoi le fichier fonctionnait-il depuis `gs-path-challenge` ?
+1. Pourquoi le fichier fonctionnait-il depuis le dossier de challenge choisi ?
 2. Pourquoi `node health-check.js` échouait-il depuis le dossier parent ?
-3. Pourquoi `node ./gs-path-challenge/health-check.js` fonctionne-t-il sans modifier le fichier ?
+3. Pourquoi `node "./$challenge_dir/health-check.js"` fonctionne-t-il sans modifier le fichier ?
 4. Quel contrôle simple permet de savoir depuis quel dossier tu lances la commande ?
 
 **Réponse attendue :** le chemin relatif est interprété depuis le dossier courant. Le fichier n'était ni absent du disque ni syntaxiquement incorrect ; la première commande, lancée depuis le parent, cherchait simplement au mauvais emplacement. `pwd` ou `Get-Location` permet de vérifier le dossier courant.
