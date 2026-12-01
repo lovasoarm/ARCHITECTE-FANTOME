@@ -8,219 +8,259 @@ perturbation_modes: [consigne_simple, erreur_observable]
 anti_recipe_key: consigne_simple+erreur_observable
 transfer_distance: low
 assessment_role: instructional_checkpoint
-source_verified_on: "2026-11-03"
+source_verified_on: "2026-12-01"
 freshness_status: "verified_reference"
 source_type: primary
-source_url: https://github.com/nodejs/learn/blob/main/pages/command-line/run-nodejs-scripts-from-the-command-line.md
+source_url: https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line
 review_interval: "3 mois"
-review_due: "2027-02-03"
-source_scope: "Documentation officielle ou source primaire consultée en rapport avec « 03 : DAY ONE (contexte, environnement, premier code) ». La référence soutient le concept/version explicitement indiqué dans cette ressource ; ce statut ne certifie pas chaque phrase, chaque snippet ni l'exécution locale. Les affirmations empiriques et les API versionnées restent limitées au scope ci-dessous."
-provenance_note: "V6.4, 2026-11-03 : revue de référence réalisée. Statut « verified_reference » limité au périmètre indiqué ; il ne vaut ni revue exhaustive ligne par ligne, ni exécution de code, ni revue experte indépendante. Pour les informations volatiles, reconsulter la source à l'échéance ou avant toute décision."
+review_due: "2027-03-01"
+source_scope: "Références officielles consultées le 1er décembre 2026 pour l'exécution d'un fichier JavaScript avec Node.js et les commandes de création de dossier/fichier utilisées dans cette leçon. La version Node demandée reste celle déclarée par la politique de cette édition AF dans 02-install.md et 06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md. Ce périmètre ne certifie pas chaque éditeur, distribution Linux ou poste utilisateur."
+provenance_note: "V6.5, 2026-12-01 : revue ciblée des consignes, des références et de la cohérence avec le noyau Getting Started. Les commandes Bash ont été exécutées dans un environnement local ; les commandes PowerShell ont été vérifiées contre la documentation Microsoft, sans prétendre à une exécution sur toutes les versions de Windows. Cette revue ne vaut pas validation experte indépendante ni test multi-plateforme exhaustif."
 canonical_resource: null
-source_access_status: "SOURCE_PUBLISHER_AND_CONTENT_SCOPE_RETRIEVED_OR_CORROBORATED_2026-11-03"
-claim_alignment_status: "OFFICIAL_SOURCE_IDENTITY_AND_CONCEPT_SCOPE_CONFIRMED_2026-11-03"
-source_review_status: "SCOPED_REFERENCE_REVIEW_COMPLETE_2026-11-03"
-claim_reviewed_on: "2026-11-03"
+source_access_status: "SOURCE_PUBLISHER_AND_CONTENT_SCOPE_RETRIEVED_OR_CORROBORATED_2026-12-01"
+claim_alignment_status: "OFFICIAL_SOURCE_IDENTITY_AND_CONCEPT_SCOPE_CONFIRMED_2026-12-01"
+source_review_status: "SCOPED_REFERENCE_REVIEW_COMPLETE_2026-12-01"
+claim_reviewed_on: "2026-12-01"
 ---
 
-> **Repère simple :** ton fichier contient les instructions ; Node les exécute ; le terminal montre ce qui s'est passé.
+> **Repère simple :** ton fichier contient les instructions ; Node.js les exécute ; le terminal affiche le résultat ou l'erreur.
 
 # 03 : DAY ONE (contexte, environnement, premier code)
 
-Temps de lecture ~3 min
+Temps de lecture : environ 4 min. Temps de pratique : environ 15 min.
 
-## QUIZ DE NIVEAU (30 secondes, auto-évalué)
+## Ce que tu vas faire
 
-Avant de continuer, réponds honnêtement à ces 6 questions :
+Tu vas créer un fichier JavaScript, le lancer avec Node.js, provoquer une erreur de syntaxe, puis la corriger.
 
-- [ ] Je sais ouvrir une application de terminal (Terminal sur macOS ou Windows Terminal sur Windows).
-- [ ] Je sais reconnaître le shell ouvert (PowerShell, Bash ou zsh).
-- [ ] Je sais lancer `node -v` et lire sa sortie.
-- [ ] Je sais lire la sortie qui apparaît après avoir lancé une commande.
-- [ ] Je sais utiliser `cd`, `ls`, `pwd` dans un terminal.
-- [ ] Je sais créer un fichier `.js` avec mon éditeur et le sauvegarder.
+À la fin, tu sauras :
 
-**Score** :
+- créer et enregistrer un fichier `.js` dans un dossier de travail ;
+- lancer ce fichier depuis le terminal ;
+- reconnaître une erreur de syntaxe simple et retrouver la ligne concernée ;
+- vérifier que ta correction fonctionne réellement.
 
-- **4+ oui** : tu peux continuer.
-- **0 à 3 oui** : ouvre d'abord `04-shell_survival.md` (dans ce même dossier), puis reviens ici. Aucune honte : tu apprends le terminal en même temps que le métier.
+Tu n'as pas besoin de connaître JavaScript à l'avance. On travaille sur une seule instruction, pas sur une application complète.
 
-Ce quiz n'est pas technique JS. Il ne teste que **l'environnement**. Tu peux ne rien connaître à JS et cocher 6/6.
+## Ta priorité dans cette étape
 
-Temps de pratique : ~15 min
+- **Importance pour le GOD OBJECTIF (cap professionnel visé à long terme) : fondamentale.** Un ingénieur doit pouvoir exécuter du code, observer son comportement et vérifier une correction.
+- **Priorité maintenant : P1 (fondamental à maîtriser).** Ce premier cycle fait partie du noyau obligatoire de Getting Started.
+- **Profondeur attendue : appliquer avec guide.** Tu dois réussir la procédure et expliquer simplement ce que tu as observé. L'autonomie complète viendra avec la pratique.
+- **Prérequis :** avoir parcouru `01A-00-why-getting-started.md`, `04-shell_survival.md` et `02-install.md` dans cet ordre. Node.js doit être installé et ton éditeur doit pouvoir enregistrer un fichier texte.
+- **À reporter :** Git, npm, frameworks, tests automatisés, Docker, déploiement et outils IA. Rien de cela n'est nécessaire pour ce premier fichier.
 
-> **INTEMPOREL** : les outils changent, l'idée non. Un environnement
-> reproductible, la boucle _écrire -> exécuter -> lire l'erreur -> comprendre_,
-> et le réflexe de tout noter : ça survivra à toutes les stacks.
+Ces repères décrivent l'attente pédagogique de cette séance. Ils ne créent pas un nouveau statut officiel ni une gate supplémentaire dans le dépôt.
 
-Ce fichier réunit le contexte, l'environnement et le premier code. Il te met
-en selle en une lecture : pourquoi tu es là, comment monter ton poste, et ton
-tout premier cycle de debug.
+## 1. Vérifie que tu peux commencer
 
----
+Ce contrôle n'est pas un examen et il n'y a pas de score à calculer. Repère simplement ce qui bloque :
 
-## 1. Ce qu'on fabrique ici
+| Ce qui bloque | Ce que tu fais |
+|---|---|
+| Tu ne sais pas ouvrir le terminal ou retrouver le dossier courant. | Reprends `04-shell_survival.md`, puis reviens ici. |
+| La commande `node -v` n'est pas reconnue, ou la version affichée ne correspond pas à celle demandée par AF. | Reprends `02-install.md`. Ne change pas le pin du dépôt de ta propre initiative. |
+| Tu ne sais pas créer ou enregistrer un fichier dans ton éditeur. | Continue jusqu'à l'étape 3 : la procédure pour ouvrir le dossier et le fichier est indiquée. |
 
-Pas un développeur "qui sait faire une list". Un **ingénieur** qui :
-
-- lit du code inconnu sans paniquer,
-- debugge une prod cassée à 3h du matin,
-- pilote une IA au lieu de la subir,
-- reste employable quand la stack à la mode aura disparu.
-
-### Le contrat
-
-- **Lis la consigne et les prérequis de l'activité que tu fais.** Tu n'as pas à lire chaque fichier Markdown du dépôt avant d'écrire ta première ligne.
-- **Note simplement ce que tu prévoyais, ce qui s'est passé et ce que tu as corrigé.** Un journal structuré ou un postmortem sera demandé plus tard, lorsqu'un module en aura besoin ; ce n'est pas un prérequis de cette première séance.
-- **N'installe pas d'outil supplémentaire sans raison.** Pour cet exercice, Node.js et un éditeur suffisent. La mesure de l'usage de l'IA sera introduite dans le Référentiel, au moment prévu par la route.
-
-### La règle de la première séance
-
-> Exécute une commande à la fois. Observe sa sortie. Avant de passer à la suivante, sois capable de dire simplement ce qu'elle a fait.
-
----
-
----
-
-## 2. Ton environnement (5 min)
-
-Le pas-à-pas complet (Windows / macOS / Linux) est dans
-[`02-install.md`](02-install.md). Ici, juste le check express.
+Dans ton terminal, exécute uniquement cette commande :
 
 ```bash
-node -v       # requis pour le premier exercice
-npm -v        # utile avant une activité qui installe des dépendances
-git --version # utile avant une activité qui demande Git
+node -v
 ```
 
-Node : voir [06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md](../../06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md) (référence documentaire : v22.23.4).
+La sortie attendue pour cette édition est `v22.23.4`, conformément à la référence déclarée dans `02-install.md` et `06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md`. Cette valeur est le **pin de reproductibilité de cette édition AF**, pas une affirmation qu'il s'agit de la dernière version Node.js disponible. La politique de version se maintient de façon centralisée : ne remplace pas ce numéro uniquement dans cette leçon.
 
-Si `node -v` échoue, ouvre [`02-install.md`](02-install.md) avant de continuer. Si seul `npm -v` ou `git --version` échoue, le premier exercice reste possible ; répare l'outil concerné avant l'activité qui en dépend.
+Si la commande échoue ou affiche une autre version, arrête-toi ici et corrige l'installation avant de continuer. Tu n'as pas besoin de vérifier `npm -v` ni `git --version` aujourd'hui.
 
-### Éditeur
+## 2. Crée ton premier fichier
 
-VS Code ou tout éditeur capable de créer et d'enregistrer un fichier texte avec l'extension `.js`. La coloration syntaxique et le terminal intégré sont pratiques ; le débogueur pas-à-pas n'est pas nécessaire aujourd'hui.
+On utilise un mini-contexte Kintana : deux lots indépendants arrivent dans une file de traitement. Le premier contient 6 événements en attente, le second en contient 7. Pour cette simulation, on veut afficher leur total : 13.
 
-Vérification finale :
+C'est volontairement petit : on apprend à exécuter et vérifier du code, pas à construire le service qui compterait réellement les événements en production.
 
-```bash
-node -e "console.log('ok')"
-```
+### Choisis ton terminal
 
-Sortie attendue : `ok`. Sinon, retour à `02-install.md`.
+Utilise **un seul** des deux parcours ci-dessous. Les commandes sont séparées exprès : exécute-les une par une, dans l'ordre. Ne colle pas tout le bloc d'un coup.
 
----
+Avant la première commande, place-toi dans le dossier où tu souhaites conserver tes exercices. La commande suivante y créera un sous-dossier `day_one`. Si tu recommences plus tard alors que tu es déjà dans `day_one`, retourne d’abord dans son dossier parent avec `Set-Location ..` (PowerShell) ou `cd ..` (Bash / zsh).
 
-## 3. Ton premier cycle (10 min)
+### Windows : PowerShell 5.1 ou PowerShell 7
 
-### a. Crée et exécute
-
-Choisis le bloc correspondant à ton terminal. Les deux font la même chose ; n'exécute pas les deux.
-
-**Windows : PowerShell (Windows PowerShell 5.1 ou PowerShell 7) :**
+**Étape 1 : crée le dossier.**
 
 ```powershell
-New-Item -ItemType Directory -Force -Name day_one | Out-Null
-Set-Location day_one
-Set-Content -Path hello.js -Value 'console.log(1 + 1)' -Encoding utf8
-node .\hello.js
+New-Item -ItemType Directory -Force -Path day_one
 ```
 
-**macOS / Linux : shell Bash ou zsh dans l'application Terminal :**
+Cette commande crée `day_one` dans le dossier courant. `-Force` évite une erreur si le dossier existe déjà.
+
+**Étape 2 : entre dans ce dossier.**
+
+```powershell
+Set-Location day_one
+```
+
+**Étape 3 : crée le fichier JavaScript.**
+
+```powershell
+Set-Content -Path kintana.js -Value 'console.log(6 + 7);' -Encoding utf8
+```
+
+Cette commande crée `kintana.js` et y écrit l'instruction. Si le fichier existe déjà, son contenu est remplacé.
+
+**Étape 4 : exécute le fichier.**
+
+```powershell
+node .\kintana.js
+```
+
+### macOS / Linux : Bash ou zsh
+
+**Étape 1 : crée le dossier.**
 
 ```bash
 mkdir -p day_one
+```
+
+Cette commande crée `day_one`. Elle ne signale pas d'erreur si ce dossier existe déjà.
+
+**Étape 2 : entre dans ce dossier.**
+
+```bash
 cd day_one
-printf '%s\n' 'console.log(1 + 1)' > hello.js
-node hello.js
 ```
 
-Attendu : `2`. Si tu vois autre chose, note le message affiché et l'étape où ça bloque. Tu viens de faire ta première observation de programme.
+**Étape 3 : crée le fichier JavaScript.**
 
-### b. Casse volontairement
-
-Ouvre `hello.js` dans ton éditeur et remplace temporairement son contenu par :
-
-```js
-console.log(1 + )
+```bash
+printf '%s\n' 'console.log(6 + 7);' > kintana.js
 ```
 
-Enregistre puis relance `node .\hello.js` dans PowerShell ou `node hello.js` dans macOS/Linux. Lis l'erreur : repère le fichier, la ligne et l'endroit où la syntaxe devient invalide. Il est normal de ne pas comprendre chaque mot du message.
+Cette commande écrit l'instruction dans `kintana.js`. Le symbole `>` crée le fichier ou remplace son contenu s'il existe déjà.
 
-### c. Répare
+**Étape 4 : exécute le fichier.**
 
-Remets `console.log(1 + 1)`, enregistre et relance la commande. Tu dois retrouver `2`. Tu viens de boucler un premier cycle : prédire → exécuter → observer → corriger. Le module `01-CADRAGE/03-DEBUGGING` approfondira plus tard cette méthode.
+```bash
+node kintana.js
+```
 
-### Ce qu'on ne fait PAS aujourd'hui
+### Résultat attendu
 
-- installer React, Vue, Next, Tailwind, Prisma, Docker, K8s...
-- copier-coller une "app en 10 min",
-- suivre un tuto YouTube.
-
----
-
-Prochaine étape : retourne à [`01-START_HERE.md`](01-START_HERE.md) et vérifie que le noyau Getting Started est terminé. Ouvre ensuite le [Prologue](../02-PROLOGUE/README.md). Il conduit au Référentiel ; ne saute pas directement à l'auto-diagnostic.
-
-## Défi facultatif : défendre une autre méthode
-
-Quand le premier cycle devient facile, imagine une autre manière de créer le fichier. Compare les deux méthodes et explique laquelle tu choisirais sur ton poste. Ce défi ne conditionne pas la sortie de Day One.
-
-<!-- AF-DIAGRAM:setup -->
-
-## Repère visuel utile : Environnement reproductible et livraison
+Quel que soit ton système, le terminal doit afficher :
 
 ```text
-écrire le fichier .js
-       |
-       v
-lancer node fichier.js
-       |
-       v
-lire la sortie ou l'erreur
-       |
-       v
-corriger le fichier
-       |
-       v
-relancer et comparer le résultat
+13
 ```
 
-<!-- AF-LESSON-PROFILE: setup -->
+Si tu obtiens autre chose, ne relance pas les commandes au hasard. Vérifie d'abord que tu es dans le dossier `day_one`, que le fichier s'appelle exactement `kintana.js` et que son contenu est bien celui indiqué.
 
-## Repères de décision
+## 3. Ouvre le fichier dans ton éditeur
 
-- **Pourquoi :** La boucle écrire → exécuter → observer → corriger te permet de vérifier ce que fait réellement ton code.
-- **Quand l’utiliser / quand l’éviter :** Utilise-la dès qu'un résultat te surprend. Pour ce premier exercice, une seule instruction suffit ; aucun framework ni outil de test n'est nécessaire.
-- **Limites :** Réussir ce petit exemple montre que Node exécute un fichier simple. Cela ne prouve pas encore que tu maîtrises JavaScript ou que tu sais livrer une application.
+Tu vas maintenant modifier le fichier. Il faut donc l'ouvrir dans l'éditeur où tu écris ton code.
 
-## Mécanisme : la version sans magie
+- **Avec VS Code :** dans le menu `File` / `Fichier`, choisis `Open Folder` / `Ouvrir un dossier`, puis sélectionne le dossier `day_one` que tu viens de créer. Dans l'explorateur à gauche, clique sur `kintana.js`.
+- **Avec un autre éditeur :** utilise `Open` / `Ouvrir` et sélectionne directement le fichier `kintana.js` dans le dossier `day_one`.
 
-Le terminal lance Node, Node exécute le fichier, puis affiche le résultat ou une erreur. Tu changes le fichier et tu relances pour vérifier l'effet de ta correction.
-
-## Ancrage produit / terrain : Kintana
-
-Dans [Kintana](../../06-ANNEXES-TRANSVERSES/77-FIL-ROUGE-KINTANA/README.md), **02 : DAY ONE (contexte, environnement, premier code)** commence par un geste très simple : lancer un fichier, lire la sortie, corriger une erreur puis relancer. Les procédures de clone, de dépendances, de secrets et de livraison arriveront dans les modules qui les enseignent.
-
-**À observer :** la commande réellement lancée, sa sortie et la correction effectuée. À ce stade, une note texte suffit ; aucun rapport formel n'est demandé.
-
-## Mission utile : Kintana : exécuter et expliquer un premier calcul
-
-> **Arc Konoha / Naruto :** avant une grande mission, commence par réussir un geste simple et comprendre ce qu'il fait.
-
-**Mission liée à « 02 : DAY ONE (contexte, environnement, premier code) » :** remplace temporairement le calcul `1 + 1` par `6 * 7`, exécute le fichier, puis explique ce que le programme affiche. Remets ensuite le fichier dans son état initial.
+Vérifie que le fichier contient exactement :
 
 ```js
-console.log(6 * 7);
+console.log(6 + 7);
 ```
 
-**Livrable :** le fichier exécuté et une phrase expliquant la sortie.
+Enregistre le fichier avant de revenir au terminal.
 
-**Critères d’acceptation :** le terminal affiche `42`, l'apprenant sait quelle ligne produit ce résultat et restaure ensuite l'exercice initial. Aucun clone de projet, test automatisé ou document de livraison n'est attendu aujourd'hui.
+## 4. Provoque une erreur, puis lis-la
 
-**Transfert obligatoire :** remplace `6 * 7` par `8 + 5`, prédis la sortie avant d'exécuter, puis vérifie-la. Le but est de refaire le même raisonnement avec une opération différente.
+Le **débogage** (*debugging* : chercher pourquoi un programme ne fonctionne pas, puis corriger la cause) commence par une observation. On va provoquer une erreur volontairement, sans rien casser sur ta machine.
 
-## Sources des commandes de terminal
+Dans `kintana.js`, remplace temporairement le contenu par :
 
-Les exemples PowerShell de création de dossier/fichier et d'écriture de contenu s'appuient sur la documentation Microsoft : [New-Item](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item) et [Set-Content pour Windows PowerShell 5.1](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-content?view=powershell-5.1). Les commandes Node sont alignées sur la version AF 22.23.4 : [documentation Node.js v22.23.4](https://nodejs.org/docs/v22.23.4/api/).
+```js
+console.log(6 + );
+```
 
-Vérification documentaire effectuée le 1er novembre 2026 ; la procédure devra être revérifiée lors d'un changement de runtime ou de shell. Aucune revue experte indépendante n'est revendiquée.
+Enregistre le fichier. Reviens dans le terminal, toujours placé dans `day_one`, puis relance la commande adaptée à ton système :
+
+**PowerShell :**
+
+```powershell
+node .\kintana.js
+```
+
+**Bash / zsh :**
+
+```bash
+node kintana.js
+```
+
+Node.js doit signaler une **SyntaxError** (erreur de syntaxe : le texte du programme ne respecte pas les règles d'écriture de JavaScript). Le message exact peut varier selon la version. Repère le nom du fichier et la ligne indiquée ; observe aussi le caractère ou l'expression près de l'endroit signalé.
+
+Tu n'as pas besoin de comprendre chaque mot du message. Pour cette première séance, retiens simplement ceci : Node ne peut pas exécuter ce fichier tant que cette instruction est invalide.
+
+## 5. Répare et vérifie
+
+Retourne dans `kintana.js` et restaure exactement cette instruction :
+
+```js
+console.log(6 + 7);
+```
+
+Enregistre, puis relance la commande Node adaptée à ton terminal. Le résultat attendu est de nouveau :
+
+```text
+13
+```
+
+Tu viens de suivre une première boucle de travail :
+
+1. **Prédire :** deux lots de 6 et 7 événements donnent un total attendu de 13.
+2. **Exécuter :** Node.js lance ton fichier et affiche `13`.
+3. **Casser :** tu introduis une syntaxe invalide et observes l'erreur.
+4. **Réparer :** tu remets une instruction valide et vérifies le résultat.
+
+C'est le début du débogage. Les modules suivants approfondiront la lecture des erreurs, les tests et le diagnostic de problèmes plus sérieux.
+
+## Ce que cet exercice prouve, et ce qu'il ne prouve pas
+
+**Tu as réussi cette séance si :**
+
+- `kintana.js` affiche `13` lorsqu'il contient `console.log(6 + 7);` ;
+- tu as vu Node.js signaler l'erreur lorsque le `+` n'avait pas de valeur après lui ;
+- tu as restauré le fichier et retrouvé `13` ;
+- tu peux expliquer que `console.log(...)` affiche une valeur dans le terminal et que `+` additionne ici deux nombres.
+
+Cette preuve reste locale et simple. Tu n'as pas à créer un dépôt Git, à prendre une capture d'écran, à rédiger un rapport, à cloner Kintana ni à produire un livrable séparé. Le noyau Getting Started demande uniquement ce premier cycle ; cette leçon n'ajoute pas de gate cachée.
+
+**Limite terrain :** dans un vrai service, additionner deux compteurs ne garantit pas que le total soit juste. Il faudrait notamment savoir si les lots sont indépendants, si un événement peut être compté deux fois et à quel moment les compteurs sont lus. Ces problèmes seront étudiés plus tard, au moment où les données et les systèmes le permettront. Ici, les nombres sont fournis pour apprendre la mécanique d'exécution.
+
+## Ce qu'on ne fait pas aujourd'hui
+
+- installer React, Vue, Next.js, Docker ou d'autres outils ;
+- ajouter des dépendances avec npm ;
+- configurer Git ou publier un dépôt ;
+- demander à une IA de produire le fichier à ta place.
+
+L'objectif est que tu comprennes le lien entre le fichier, Node.js, le terminal et le résultat. Le reste viendra au bon moment.
+
+## Le mécanisme, sans magie
+
+- **Le fichier `.js`** contient les instructions écrites en JavaScript.
+- **Node.js** est le *runtime* (l'environnement qui exécute le code JavaScript en dehors d'un navigateur).
+- **Le terminal** est la fenêtre dans laquelle tu lances des commandes et lis leur résultat.
+- **Le shell** (le programme qui comprend les commandes saisies dans le terminal, comme PowerShell, Bash ou zsh) transmet ici la commande à Node.js.
+- **`console.log(...)`** affiche la valeur demandée dans la sortie du programme, visible dans le terminal.
+
+Le terminal ne devine pas ce que tu voulais faire. Il affiche ce que le programme a réellement produit, ou le message expliquant pourquoi l'exécution a échoué.
+
+## Prochaine étape
+
+Quand ce premier cycle fonctionne, le noyau obligatoire de Getting Started est terminé. Ouvre le [Prologue](../02-PROLOGUE/README.md), puis suis l'ordre indiqué : il prépare le [Référentiel](../03-REFERENTIEL/README.md) avant Fundamentals. Ne saute pas directement au Référentiel.
+
+## Sources et périmètre de vérification
+
+- Node.js, [Run Node.js scripts from the command line](https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line) : exécution d'un fichier JavaScript depuis la ligne de commande.
+- Microsoft, [New-Item](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-item) et [Set-Content pour Windows PowerShell 5.1](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-content?view=powershell-5.1) : création du dossier et écriture du fichier sous PowerShell.
+- GNU, [mkdir](https://www.gnu.org/software/coreutils/manual/html_node/mkdir-invocation.html) : création du dossier sous les shells Unix.
+- Référence de version de cette édition : [`02-install.md`](02-install.md) et [`03-NODE_VERSION.md`](../../06-ANNEXES-TRANSVERSES/03-NODE_VERSION.md). La valeur du runtime est maintenue à ces emplacements, pas dans cette leçon seule.
+
+Références consultées le 1er décembre 2026. Les commandes Bash ont été exécutées dans l'environnement de contrôle disponible. Les commandes PowerShell s'appuient sur la documentation Microsoft indiquée ; leur exécution n'a pas été testée sur chaque version de Windows. Aucune compatibilité multi-plateforme exhaustive ni revue experte indépendante n'est revendiquée.
