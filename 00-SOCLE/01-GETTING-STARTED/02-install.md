@@ -7,185 +7,203 @@ perturbation_modes: [consigne_simple, premiere_execution]
 anti_recipe_key: consigne_simple+premiere_execution
 transfer_distance: low
 assessment_role: instructional_checkpoint
-source_verified_on: "2026-11-03"
-freshness_status: "verified_historical"
+source_verified_on: "2026-12-01"
+freshness_status: "verified_current"
 source_type: primary
-source_url: https://nodejs.org/en/download/archive/v22.23.4
-review_interval: "3 mois"
-review_due: "2027-02-03"
-source_scope: "Archive officielle Node.js 22.23.4 : existence de la distribution et de ses fichiers d’installation. Il s’agit d’une version de référence historique et épinglée, pas de la dernière version LTS. Les étapes d’installation sur chaque OS ne sont pas exécutées par cette revue."
-provenance_note: "V6.4, 2026-11-03 : revue de référence réalisée. Statut « verified_historical » limité au périmètre indiqué ; il ne vaut ni revue exhaustive ligne par ligne, ni exécution de code, ni revue experte indépendante. Pour les informations volatiles, reconsulter la source à l'échéance ou avant toute décision."
+source_url: "https://nodejs.org/en/download/archive/v22.23.5"
+review_interval: "1 mois"
+review_due: "2027-01-01"
+source_scope: "Publication officielle de Node.js 22.23.5, archive de ses installateurs et binaires, calendrier officiel des branches Node.js 22.x, 24.x et 26.x. La revue confirme les versions et statuts cités ; elle ne prétend pas avoir exécuté les installateurs sur chaque système d'exploitation."
+provenance_note: "V6.5, 2026-12-01 : vérification ciblée des sources primaires. La version 22.23.5 est le correctif de sécurité publié pour la branche 22 le 11 novembre 2026. Cette vérification ne vaut ni test d'installation sur tous les OS, ni validation de compatibilité de tous les projets AF. Revoir avant l'échéance en cas de nouvelle publication de sécurité, de modification du calendrier officiel ou de changement du runtime de référence."
 canonical_resource: null
-source_access_status: "SOURCE_PUBLISHER_AND_CONTENT_SCOPE_RETRIEVED_OR_CORROBORATED_2026-11-03"
-claim_alignment_status: "ARCHIVE_RELEASE_EXISTENCE_AND_PINNED_REFERENCE_CONFIRMED_2026-11-03"
-source_review_status: "SCOPED_REFERENCE_REVIEW_COMPLETE_2026-11-03"
-claim_reviewed_on: "2026-11-03"
+source_access_status: "OFFICIAL_NODE_22_23_5_ARCHIVE_AND_RELEASE_SCHEDULE_RETRIEVED_2026-12-01"
+claim_alignment_status: "NODE_22_23_5_SECURITY_RELEASE_AND_BRANCH_STATUS_CONFIRMED_2026-12-01"
+source_review_status: "SCOPED_CURRENT_REFERENCE_REVIEW_COMPLETE_2026-12-01"
+claim_reviewed_on: "2026-12-01"
 ---
 
-# Installer Node.js : premier passage (Windows / macOS / Linux)
+# Installer Node.js et préparer son éditeur
 
-> **SCÈNE : préparer l’outil avant le travail :** Node.js est le programme qui exécutera ton fichier JavaScript. Pour le premier exercice, un éditeur et ce runtime suffisent ; Git, les paquets npm, Docker et les autres outils ne sont pas nécessaires aujourd’hui.
+> **Briefing Crazydevs :** avant de programmer, prépare les deux outils dont tu as réellement besoin : un éditeur pour écrire ton fichier et Node.js pour l'exécuter. Le reste attendra son utilité.
 
-Temps de lecture indicatif : 5 à 10 min, hors téléchargement.
+Temps indicatif : 5 à 10 minutes, hors téléchargement.
 
-## 1. Choisis une seule méthode d'installation
+**Priorité maintenant :** installer Node.js et disposer d'un éditeur capable d'enregistrer un fichier `.js`.
 
-La version de référence reproductible de cette édition est **Node.js 22.23.4** (`.nvmrc`). Au 3 novembre 2026, Node 22.x et 24.x sont en **Maintenance LTS** ; Node 26.x est en **Active LTS** depuis le 28 octobre 2026 ; Node 27.x est en Alpha. Node 22.23.4 reste pris en charge jusqu'au 30 avril 2027, selon le calendrier officiel, mais ce n'est plus la branche LTS la plus récente. AF conserve le pin 22.23.4 pour éviter un changement de runtime non exécuté ni validé dans cette édition : la compatibilité avec Node 24 ou 26 n'est pas présumée. Une revue de version est prévue au plus tard le 31 janvier 2027, avant la fin de support de Node 22. Consulte le [calendrier officiel du groupe Release](https://github.com/nodejs/Release#release-schedule), les [releases Node.js](https://github.com/nodejs/node/releases) et l'[archive Node.js 22.23.4](https://nodejs.org/en/download/archive/v22.23.4).
+## 1. Les deux outils nécessaires
 
-**Politique de maintien du runtime AF :** `22.23.4` est le pin reproductible de cette édition, pas une affirmation selon laquelle Node 22 serait la branche LTS la plus récente. Le 3 novembre 2026, Node 26.x est en Active LTS depuis le 28 octobre ; Node 22.x et 24.x sont en Maintenance LTS, et Node 22 est annoncé en fin de support au 30 avril 2027. Le pin 22.23.4 est conservé pour ne pas introduire une migration non exécutée dans les projets et exercices de cette archive. **Ne remplace pas `.nvmrc` par 26.x de ta propre initiative pour suivre le numéro le plus récent.** La revue de version est due au 31 janvier 2027 ; une alerte de sécurité importante, un changement du calendrier officiel ou une rupture de disponibilité déclenche une revue anticipée.
+### Node.js : exécuter ton code
 
-Une migration ultérieure doit être une release distincte : vérifier la version et son statut LTS sur la source officielle, mettre à jour `.nvmrc`, `engines`, les guides d'installation et les outils CI, puis exécuter les tests des projets concernés sur les plateformes annoncées. Tant que ces vérifications n'ont pas été faites, la compatibilité avec Node 24 ou 26 n'est pas certifiée par cette édition.
+Node.js est un **runtime JavaScript** (le programme qui lit et exécute du JavaScript en dehors du navigateur). Sans lui, ton terminal ne sait pas exécuter la commande `node`.
 
-Choisis une méthode pour ton système. **Ne mélange pas plusieurs installations de Node.js** : deux installations concurrentes peuvent rendre la commande `node` difficile à diagnostiquer.
+### Visual Studio Code : écrire ton code
 
-### Windows : méthode A : installeur officiel (la voie la plus directe)
+Un **éditeur de code** est un outil qui permet d'écrire, modifier et enregistrer des fichiers de programmation. **Visual Studio Code (VS Code)** est l'éditeur recommandé par AF ; il reste léger et suffit pour les premières activités.
 
-1. Ouvre l'[archive officielle Node.js 22.23.4](https://nodejs.org/en/download/archive/v22.23.4).
-2. Télécharge le **Windows Installer (`.msi`)** correspondant à l'architecture de ton ordinateur.
-3. Lance l'installeur et conserve les options par défaut.
+1. Ouvre le [site officiel de VS Code](https://code.visualstudio.com/Download).
+2. Télécharge la version correspondant à ton système : Windows, macOS ou Linux.
+3. Lance l'installation et conserve les options proposées par défaut.
+4. Ouvre VS Code une fois l'installation terminée.
+
+Si VS Code est déjà installé, ne le réinstalle pas. Un autre éditeur de texte peut aussi dépanner, mais utilise de préférence VS Code pour suivre les captures et les consignes d'AF.
+
+**Tu n'as besoin d'aucune extension maintenant.** ESLint, Prettier, Error Lens et GitLens pourront être ajoutées lorsqu'une activité expliquera leur utilité.
+
+## 2. Version Node.js retenue par AF
+
+AF conserve la branche **Node.js 22** pour cette édition, mais utilise désormais son correctif **22.23.5**. Cette version a été publiée le **11 novembre 2026** dans une mise à jour de sécurité qui corrige notamment plusieurs vulnérabilités de niveau élevé. Installer 22.23.4 aujourd'hui laisserait donc de côté ce correctif.
+
+Au 1er décembre 2026, Node 22.x et 24.x sont en **Maintenance LTS** (ils reçoivent surtout des corrections importantes et de sécurité), tandis que Node 26.x est en **Active LTS** (il reçoit aussi des évolutions jugées compatibles). La dernière version publiée de la branche 26 est 26.14.0, datée du 30 novembre 2026. AF ne bascule pas automatiquement sur Node 26 : changer de branche majeure peut modifier le comportement des outils et des projets, et cette compatibilité doit être testée avant d'être annoncée.
+
+**La version à installer pour cette édition : `22.23.5`.** La branche 22 est annoncée en fin de support le **30 avril 2027** ; AF devra donc réexaminer son choix avant cette date. Consulte les [releases Node.js 22](https://nodejs.org/en/download/archive/v22.23.5), le [calendrier officiel des versions](https://github.com/nodejs/Release#release-schedule) et la [publication de sécurité du 11 novembre 2026](https://nodejs.org/en/blog/release/v22.23.5).
+
+Choisis une seule méthode d'installation ci-dessous. Évite de mélanger un installeur classique et un gestionnaire de versions : plusieurs installations peuvent rendre difficile de savoir laquelle répond à la commande `node`.
+
+## 3. Installer Node.js selon ton système
+
+### Windows — méthode A : installeur officiel
+
+C'est la méthode la plus simple si tu n'as pas besoin de changer souvent de version.
+
+1. Ouvre l'[archive officielle Node.js 22.23.5](https://nodejs.org/en/download/archive/v22.23.5).
+2. Dans **Installer Packages**, télécharge le fichier Windows `.msi` qui correspond à ton ordinateur : généralement **x64** pour un PC Windows 64 bits ; **ARM64** pour un PC Windows avec processeur ARM.
+3. Lance le fichier téléchargé et conserve les options par défaut.
 4. Ferme puis rouvre PowerShell.
-5. Passe à la vérification de la section 2.
+5. Passe à la vérification de la section 4.
 
-Avec cette méthode, **n'utilise pas** `nvm install` ou `nvm use` : l'installeur a déjà installé Node.js.
+Avec cette méthode, n'exécute pas `nvm install` ni `nvm use` : l'installeur a déjà installé Node.js.
 
-### Windows : méthode B : nvm-windows (gestionnaire de versions)
+### Windows — méthode B : nvm-windows
 
-Choisis cette méthode seulement si tu souhaites gérer plusieurs versions de Node.js.
+`nvm-windows` est un **gestionnaire de versions** (un outil qui permet d'installer plusieurs versions de Node.js et de choisir celle à utiliser). Choisis-le seulement si tu as une vraie raison de changer de version selon les projets.
 
-1. Installe `nvm-windows` en suivant sa [documentation officielle](https://github.com/coreybutler/nvm-windows#installation--upgrades).
+1. Suis la [documentation officielle de nvm-windows](https://github.com/coreybutler/nvm-windows#installation--upgrades).
 2. Ferme puis rouvre PowerShell.
-3. Exécute :
+3. Exécute ces commandes une par une :
 
 ```powershell
-nvm install 22.23.4
-nvm use 22.23.4
+nvm install 22.23.5
+nvm use 22.23.5
 ```
 
-4. Passe à la vérification de la section 2.
+4. Passe à la vérification de la section 4.
 
-`nvm-windows` reçoit ici la version explicitement : ne suppose pas qu'il sélectionne automatiquement la valeur de `.nvmrc`.
+Avec `nvm-windows`, indique toujours la version dans la commande. Ne pars pas du principe que l'outil lit automatiquement le fichier `.nvmrc`.
 
-### macOS / Linux : nvm
+### macOS / Linux — nvm
 
-`nvm` permet d'installer et de sélectionner la version demandée sans modifier manuellement le chemin système.
+`nvm` permet d'installer et de sélectionner une version de Node.js sans remplacer manuellement les fichiers du système.
 
-1. Suis l'installation de `nvm` décrite dans son [dépôt officiel](https://github.com/nvm-sh/nvm#installing-and-updating), en choisissant les instructions adaptées à ton shell.
-2. Ferme puis rouvre le terminal. Si la commande `nvm` n'est pas reconnue, reprends l'étape d'installation avant de continuer.
-3. Depuis le dossier du curriculum, exécute :
+1. Suis les instructions du [dépôt officiel de nvm](https://github.com/nvm-sh/nvm#installing-and-updating) adaptées à ton terminal.
+2. Ferme puis rouvre le terminal.
+3. Vérifie que `nvm` répond :
 
 ```bash
-nvm install 22.23.4
-nvm use 22.23.4
+nvm --version
 ```
 
-4. Passe à la vérification de la section 2.
+4. Installe puis sélectionne la version AF :
 
-## 2. Vérification obligatoire pour le premier exercice
+```bash
+nvm install 22.23.5
+nvm use 22.23.5
+```
 
-Dans PowerShell, Terminal, bash ou zsh, exécute :
+5. Passe à la vérification de la section 4.
+
+Si la commande `nvm` n'est pas reconnue, l'installation de nvm n'est pas terminée ou ton terminal n'a pas rechargé sa configuration. Reprends uniquement les instructions d'installation de nvm avant de continuer.
+
+## 4. Vérifier l'installation
+
+Ouvre PowerShell ou ton terminal habituel, puis exécute :
 
 ```text
 node -v
 ```
 
-La sortie attendue pour reproduire exactement cette édition est :
+La version attendue est :
 
 ```text
-v22.23.4
+v22.23.5
 ```
 
-Puis vérifie que Node peut exécuter une instruction :
+Vérifie ensuite que Node.js peut exécuter une instruction :
 
 ```text
 node -e "console.log('node ok')"
 ```
 
-Sortie attendue : `node ok`.
+Le terminal doit afficher :
 
-Si `node` n'est pas reconnu, ferme et rouvre le terminal. Si le problème reste présent, reprends uniquement la méthode d'installation que tu as choisie. Si la version affichée n'est pas `v22.23.4`, sélectionne ou installe la version de référence avec cette même méthode.
+```text
+node ok
+```
 
-**Tu peux commencer le premier exercice dès que ces deux commandes fonctionnent.** Aucun contrôle Git ou npm ne bloque cette étape.
+**Les deux contrôles doivent réussir.** Le premier confirme la version sélectionnée ; le second confirme que Node.js arrive à exécuter du JavaScript.
 
-## 3. Outils à installer plus tard, uniquement si une activité les demande
+Si `node` est introuvable, ferme et rouvre ton terminal. Si la mauvaise version s'affiche, vérifie la méthode choisie et sélectionne `22.23.5` avec cette même méthode. Ne réinstalle pas plusieurs fois au hasard.
 
-- **npm** : il est fourni avec Node.js. Vérifie `npm -v` seulement avant une activité qui installe des dépendances.
-- **Git** : installe-le avant le premier exercice qui demande un clone, un commit ou un diff ; vérifie alors `git --version`.
-- **Éditeur** : VS Code est recommandé, mais tout éditeur capable de créer et d'enregistrer un fichier texte `.js` convient.
-- **Extensions** : ESLint, Prettier, Error Lens et GitLens sont facultatives. Elles ne sont pas requises pour le premier fichier.
+## 5. Ce que `.nvmrc` et `engines` veulent dire
 
-## 4. Comprendre `.nvmrc` sans en faire un obstacle
+Tu peux rencontrer ces deux réglages dans les fichiers d'un projet. Tu n'as pas besoin de les mémoriser aujourd'hui ; retiens seulement qu'ils ne jouent pas exactement le même rôle.
 
-Le fichier `.nvmrc` contient la version Node.js de référence du curriculum : `22.23.4`. C'est une déclaration de version, pas un programme à exécuter.
+- **`.nvmrc`** contient une version précise, par exemple `22.23.5`. Avec nvm sur macOS/Linux, `nvm use` sans numéro lit ce fichier pour choisir la version. Avec nvm-windows, indique la version explicitement.
+- **`engines.node`** dans `package.json` indique une plage de versions acceptées par le projet. Par exemple, `">=22.23.5 <23"` signifie « Node 22.23.5 ou une version ultérieure de la branche 22, mais pas Node 23 ou plus ». Ce n'est donc pas un numéro exact. Selon la configuration de npm, cette indication peut produire un avertissement plutôt que bloquer l'installation.
 
-- Avec `nvm` sur macOS/Linux, place-toi à la racine du curriculum puis lance `nvm use` : `nvm` lit le fichier `.nvmrc`.
-- Avec `nvm-windows`, utilise `nvm use 22.23.4` explicitement.
-- Avec l'installeur Windows `.msi`, tu n'as pas besoin de `nvm` ni de `nvm use`.
+En clair : `.nvmrc` indique la version à sélectionner ; `engines` décrit les versions que le projet déclare accepter. Si les deux fichiers se contredisent, il faut corriger la configuration du projet au lieu de deviner.
 
-La commande `node -v` reste le contrôle simple à utiliser après le changement de version.
+## 6. Ce qui peut attendre
+
+Ces outils seront installés lorsqu'une activité les demandera :
+
+- **npm** : il est livré avec Node.js. Tu l'utiliseras pour installer les dépendances d'un projet (les bibliothèques dont son code a besoin).
+- **Git** : il sert à suivre les changements du code et à collaborer. Il n'est pas nécessaire pour exécuter ton premier fichier.
+- **Docker** : il sert à lancer des applications dans des environnements isolés. Il n'est pas nécessaire ici.
+- **Extensions VS Code** : elles ajoutent des fonctions à l'éditeur, mais aucune n'est requise pour le premier fichier.
+
+N'installe pas ces outils « au cas où ». Chaque outil ajouté trop tôt apporte aussi ses propres réglages et ses éventuelles erreurs.
 
 ## Dépannage minimal
 
-- **`node` n'est pas reconnu :** ferme et rouvre le terminal ; si l'erreur persiste, vérifie que l'installation s'est terminée correctement.
-- **Plusieurs versions semblent se mélanger :** ne réinstalle pas au hasard. Vérifie quelle méthode a été choisie et évite de combiner l'installeur `.msi` et un gestionnaire de versions.
-- **Une future commande npm échoue avec `EPERM` sous Windows :** ferme les processus Node/VS Code qui utilisent le dossier, puis réessaie avec ton compte normal. N'utilise pas systématiquement un terminal administrateur.
-- **Sous macOS/Linux :** ne contourne pas un problème de permissions par `sudo npm install -g` sans comprendre sa cause. Pour les premières activités, aucune installation globale npm n'est nécessaire.
+- **`node` n'est pas reconnu :** ferme puis rouvre le terminal. Si le problème persiste, reprends l'installation avec la méthode choisie.
+- **La version affichée n'est pas `v22.23.5` :** vérifie si tu as utilisé l'installeur Windows ou un gestionnaire de versions. Sélectionne ensuite la version avec cette même méthode.
+- **Plusieurs installations semblent se mélanger :** ne lance pas une nouvelle installation au hasard. Vérifie d'abord quelle méthode est active et évite de mélanger le `.msi` et nvm.
+- **Une commande réclame des droits administrateur :** ne relance pas systématiquement le terminal en administrateur. Lis le message d'erreur et identifie le dossier concerné avant de modifier les permissions.
+- **Sous macOS/Linux :** n'utilise pas `sudo npm install -g` pour contourner automatiquement un problème de permissions. Les premières activités ne demandent aucune installation globale npm.
 
-## Mission utile (différée) : Kintana : environnement reproductible
+## Repère Kintana
 
-> **Cette mission n'est pas un prérequis de Getting Started.** Reviens-y après avoir étudié les ressources Git, gestionnaires de paquets et configuration/sécurité. Elle appartient au travail de préparation d'un projet, pas au premier exercice JavaScript.
+[Kintana](../../06-ANNEXES-TRANSVERSES/77-FIL-ROUGE-KINTANA/README.md) est un **cas d'étude fictif** utilisé dans plusieurs parties d'AF. Dans cette archive, ses ressources décrivent le contexte, les règles et l'architecture ; elles ne constituent pas un dépôt d'application exécutable à cloner.
 
-Prépare alors un clone propre du projet Kintana : vérifie le runtime, installe seulement les dépendances déclarées, ajoute un contrôle de configuration sans afficher les secrets et documente le démarrage ainsi que le nettoyage.
-
-**Livrable de cette mission différée :** un `SETUP.md`, un fichier de versions, un contrôle automatisé de prérequis et une capture de commandes réellement exécutées.
-
-**Critères d’acceptation :** un autre poste suit la procédure sans deviner ; une version incorrecte échoue avec un message utile ; aucun secret n'est commité ; les commandes décrites existent.
-
-**Transfert obligatoire :** (pour cette mission différée uniquement) rejoue la procédure sur une autre machine ou avec un runtime manquant uniquement lorsque tu disposes réellement de cet environnement. Documente les limites si ce transfert n'a pas été exécuté.
-
-## Défi avancé facultatif : prédire avant de réparer
-
-À faire après avoir appris les notions de charge, de données et de concurrence. Introduis un changement de contexte, prédis deux effets observables avant toute correction, puis explique le mécanisme causal. Termine par une intuition plausible, une mesure qui pourrait la réfuter et le signal qui te ferait changer de modèle. **Ce défi ne conditionne ni l'installation ni la sortie de Getting Started.**
-
-<!-- AF-DIAGRAM:setup -->
+Tu n'as donc rien à cloner, installer, configurer ou transférer pour Kintana pendant Getting Started. Une mission de préparation d'environnement sur un véritable projet sera proposée uniquement lorsqu'un projet exécutable et ses fichiers de configuration seront disponibles.
 
 ## Repère visuel : de l'installation au premier résultat
 
 ```text
-installer Node.js
-       |
-       v
-vérifier node -v
-       |
-       v
-créer un fichier .js
-       |
-       v
-lancer node fichier.js
-       |
-       v
-lire le résultat dans le terminal
+Installer Node.js et VS Code
+             |
+             v
+Vérifier node -v
+             |
+             v
+Exécuter une instruction de test
+             |
+             v
+Créer le fichier .js dans VS Code
+             |
+             v
+Lancer node fichier.js
+             |
+             v
+Lire le résultat dans le terminal
 ```
-
-<!-- AF-LESSON-PROFILE: setup -->
-
-## Repères de décision
-
-- **Pourquoi :** Node.js est le runtime qui exécute le fichier JavaScript en dehors du navigateur. Une version connue rend les exercices plus faciles à reproduire.
-- **Quand l’utiliser / quand l’éviter :** installe Node avant les exercices qui exécutent du JavaScript. N'installe Git, un gestionnaire de paquets ou une extension que lorsqu'une activité en a besoin.
-- **Limites :** `node -v` confirme la version sélectionnée ; cela ne prouve pas qu'un projet complet, ses dépendances ou un service en production fonctionnent.
-
-## Mécanisme : la version sans magie
-
-Installer le runtime rend la commande `node` disponible. Le terminal transmet le nom du fichier à exécuter ; Node lit le fichier, exécute son code et renvoie les sorties ou les erreurs.
-
-## Ancrage produit / terrain : Kintana
-
-Kintana est un cas d'étude pédagogique. À ce premier palier, le but est uniquement de savoir que le runtime est disponible. Le clonage, la configuration, les dépendances et la livraison sont traités dans des activités ultérieures.
-
-**À observer :** la version réelle affichée, la commande exécutée et son résultat. Ne présente pas une procédure lue comme une installation effectuée.
 
 ## Sortie de cette étape
 
-Tu peux quitter cette étape lorsque `node -v` affiche `v22.23.4` et que la commande de test affiche `node ok`. npm et Git auront leurs propres vérifications au moment utile.
+Tu peux passer à [`03-day_one.md`](03-day_one.md) lorsque :
 
-> La compatibilité avec une autre branche n'est pas présumée ni certifiée par cette consigne.
+1. VS Code ou un autre éditeur est installé et peut enregistrer un fichier `.js` ;
+2. `node -v` affiche `v22.23.5` ;
+3. `node -e "console.log('node ok')"` affiche `node ok`.
+
+Cela prouve que ton éditeur est prêt et que Node.js exécute une instruction. Cela ne prouve pas encore que Git fonctionne, que les dépendances d'un projet sont installées ou qu'une application complète peut être déployée. Chaque outil aura sa propre vérification lorsqu'il deviendra nécessaire.
