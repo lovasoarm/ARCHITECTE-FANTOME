@@ -37,10 +37,10 @@ Cette ressource sert à lire ces deux fichiers dans le sandbox AF. Elle ne deman
 
 ## 1. Les deux fichiers n'ont pas le même travail
 
-| Fichier | Question à laquelle il répond | Exemples de contenu |
-|---|---|---|
-| `package.json` | « Quels réglages et quelles commandes les outils doivent-ils connaître ? » | Nom, système de modules, scripts, dépendances, versions compatibles |
-| `README.md` | « Pourquoi ce projet existe-t-il et comment une personne peut-elle l'utiliser ? » | Objectif, prérequis, démarrage, tests, configuration, limites |
+| Fichier        | Question à laquelle il répond                                                     | Exemples de contenu                                                 |
+| -------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `package.json` | « Quels réglages et quelles commandes les outils doivent-ils connaître ? »        | Nom, système de modules, scripts, dépendances, versions compatibles |
+| `README.md`    | « Pourquoi ce projet existe-t-il et comment une personne peut-elle l'utiliser ? » | Objectif, prérequis, démarrage, tests, configuration, limites       |
 
 **Règle de terrain :** le `README.md` explique les commandes ; `package.json` permet de vérifier qu'elles existent réellement. Si le README annonce `npm run dev`, mais que `dev` n'existe pas dans `scripts`, la documentation et le projet ne sont plus alignés. Il faut corriger l'un ou l'autre, pas inventer une commande.
 
@@ -79,14 +79,14 @@ Une virgule oubliée ou un commentaire ajouté « juste pour expliquer » peut r
 
 ### Les champs présents ici
 
-| Champ | Ce qu'il signifie | Ce qu'il ne signifie pas |
-|---|---|---|
-| `name` | Nom du package/projet reconnu par l'écosystème Node et npm. | Ce n'est pas le titre complet de la documentation. |
-| `private: true` | npm refuse de publier ce package avec `npm publish`. C'est une barrière contre une publication accidentelle. | Cela ne rend pas le dépôt Git privé et ne protège aucun secret. |
+| Champ            | Ce qu'il signifie                                                                                                            | Ce qu'il ne signifie pas                                                               |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `name`           | Nom du package/projet reconnu par l'écosystème Node et npm.                                                                  | Ce n'est pas le titre complet de la documentation.                                     |
+| `private: true`  | npm refuse de publier ce package avec `npm publish`. C'est une barrière contre une publication accidentelle.                 | Cela ne rend pas le dépôt Git privé et ne protège aucun secret.                        |
 | `type: "module"` | Node interprète les fichiers `.js` de cette portée comme des modules ECMAScript : ils peuvent utiliser `import` et `export`. | Cela ne convertit pas automatiquement tous les fichiers de tous les dossiers du dépôt. |
-| `description` | Phrase courte qui décrit le projet. | Ce n'est pas une spécification complète du comportement. |
-| `scripts` | Noms de commandes que npm peut exécuter. | Ce ne sont pas des fonctions JavaScript appelables directement depuis ton code. |
-| `engines` | Plages de versions Node.js et npm déclarées comme compatibles avec le projet. | Ce champ n'installe pas Node.js et ne sélectionne pas automatiquement la version. |
+| `description`    | Phrase courte qui décrit le projet.                                                                                          | Ce n'est pas une spécification complète du comportement.                               |
+| `scripts`        | Noms de commandes que npm peut exécuter.                                                                                     | Ce ne sont pas des fonctions JavaScript appelables directement depuis ton code.        |
+| `engines`        | Plages de versions Node.js et npm déclarées comme compatibles avec le projet.                                                | Ce champ n'installe pas Node.js et ne sélectionne pas automatiquement la version.      |
 
 **La portée de `type` :** Node cherche le `package.json` parent le plus proche pour déterminer comment interpréter un fichier `.js`. Dans cette portée, `"type": "module"` active les modules ECMAScript. Les extensions `.mjs` restent ESM et `.cjs` restent CommonJS, quel que soit ce champ.
 
@@ -96,11 +96,11 @@ Une virgule oubliée ou un commentaire ajouté « juste pour expliquer » peut r
 
 Le sandbox déclare trois scripts :
 
-| Commande | Commande réellement exécutée | À quoi elle sert |
-|---|---|---|
-| `npm start` | `node index.js` | Démarre le point d'entrée du sandbox. |
-| `npm test` | `node --test` | Lance le test runner natif de Node.js (outil qui découvre et exécute les tests). |
-| `npm run watch` | `node --watch index.js` | Redémarre le programme surveillé lorsqu'un fichier suivi change. |
+| Commande        | Commande réellement exécutée | À quoi elle sert                                                                 |
+| --------------- | ---------------------------- | -------------------------------------------------------------------------------- |
+| `npm start`     | `node index.js`              | Démarre le point d'entrée du sandbox.                                            |
+| `npm test`      | `node --test`                | Lance le test runner natif de Node.js (outil qui découvre et exécute les tests). |
+| `npm run watch` | `node --watch index.js`      | Redémarre le programme surveillé lorsqu'un fichier suivi change.                 |
 
 Pour afficher les scripts disponibles sans modifier le projet :
 
@@ -141,15 +141,15 @@ La plage Node accepte donc `22.23.5`, mais aussi une version ultérieure de la b
 
 Le fichier [`.nvmrc`](../../.nvmrc) joue un autre rôle : il indique une version précise à un gestionnaire de versions compatible. Dans l'archive AF examinée, il contient `22.23.4`.
 
-| Élément | Rôle |
-|---|---|
-| `.nvmrc` | Indique une version Node précise au gestionnaire de versions qui sait lire ce fichier. |
-| `engines.node` | Déclare la plage Node que le projet accepte. |
-| `node --version` | Affiche la version réellement active dans ton terminal. |
+| Élément          | Rôle                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| `.nvmrc`         | Indique une version Node précise au gestionnaire de versions qui sait lire ce fichier. |
+| `engines.node`   | Déclare la plage Node que le projet accepte.                                           |
+| `node --version` | Affiche la version réellement active dans ton terminal.                                |
 
 Ni `.nvmrc` ni `engines` n'installent Node à eux seuls. Et `engines` est généralement une indication : npm peut afficher un avertissement plutôt que bloquer, sauf configuration stricte (`engine-strict`).
 
-> **Point de maintenance AF — 1er décembre 2026 :** l'archive épingle encore Node `22.23.4` dans `.nvmrc`. Le correctif de sécurité `22.23.5` de la même branche a été publié le 11 novembre 2026. `engines` accepte déjà cette version, mais le pin `.nvmrc` ne l'a pas encore adoptée. Cette mise à jour doit être décidée et appliquée de façon cohérente dans le dépôt (runtime, installation, références et tests), pas dans cette seule fiche. Voir la [publication Node.js 22.23.5](https://nodejs.org/en/blog/release/v22.23.5).
+> **Point de maintenance AF : 1er décembre 2026 :** l'archive épingle encore Node `22.23.4` dans `.nvmrc`. Le correctif de sécurité `22.23.5` de la même branche a été publié le 11 novembre 2026. `engines` accepte déjà cette version, mais le pin `.nvmrc` ne l'a pas encore adoptée. Cette mise à jour doit être décidée et appliquée de façon cohérente dans le dépôt (runtime, installation, références et tests), pas dans cette seule fiche. Voir la [publication Node.js 22.23.5](https://nodejs.org/en/blog/release/v22.23.5).
 
 ## 5. Ce qu'un bon `README.md` doit permettre
 
@@ -199,12 +199,12 @@ Cette vérification est une pratique guidée facultative. Elle ne crée pas une 
 
 ## 7. Priorité et profondeur attendue
 
-| Sujet | Priorité recommandée pour maintenant | Profondeur attendue |
-|---|---|---|
-| Distinguer `package.json` et `README.md` | P2 — important à savoir appliquer | Expliquer et reconnaître un décalage entre les deux |
-| Lire `scripts`, `type`, `private` et `engines` | P2 — important à savoir appliquer | Expliquer, puis appliquer avec guide sur un dépôt |
-| Vérifier les commandes disponibles et un test | P2 — important à savoir appliquer | Appliquer avec guide |
-| Lire les champs avancés (`exports`, `workspaces`, `peerDependencies`, etc.) | P4 — complémentaire ou différé | Reconnaître leur existence et consulter la documentation au besoin |
+| Sujet                                                                       | Priorité recommandée pour maintenant | Profondeur attendue                                                |
+| --------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------ |
+| Distinguer `package.json` et `README.md`                                    | P2 : important à savoir appliquer    | Expliquer et reconnaître un décalage entre les deux                |
+| Lire `scripts`, `type`, `private` et `engines`                              | P2 : important à savoir appliquer    | Expliquer, puis appliquer avec guide sur un dépôt                  |
+| Vérifier les commandes disponibles et un test                               | P2 : important à savoir appliquer    | Appliquer avec guide                                               |
+| Lire les champs avancés (`exports`, `workspaces`, `peerDependencies`, etc.) | P4 : complémentaire ou différé       | Reconnaître leur existence et consulter la documentation au besoin |
 
 **Pour le GOD OBJECTIF :** savoir lire le manifeste et la documentation d'un dépôt est une compétence récurrente d'ingénierie. Tu dois pouvoir évaluer comment un projet se lance, se teste et déclare ses contraintes.
 
@@ -218,12 +218,12 @@ Cette vérification est une pratique guidée facultative. Elle ne crée pas une 
 
 Documentation consultée le 1er décembre 2026 :
 
-- [npm CLI 10 — `package.json`](https://docs.npmjs.com/cli/v10/configuring-npm/package-json/) : champs `private`, `type`, `scripts` et `engines`.
-- [npm CLI 10 — scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts/) : commandes `npm start`, `npm test` et `npm run <nom>`.
-- [Node.js v22.23.4 — Packages](https://nodejs.org/docs/v22.23.4/api/packages.html) : portée du champ `type`, `.mjs` et `.cjs`.
-- [Node.js v22.23.4 — Test runner](https://nodejs.org/docs/v22.23.4/api/test.html) : découverte et exécution des tests avec `node --test`.
-- [Node.js v22.23.4 — CLI](https://nodejs.org/docs/v22.23.4/api/cli.html) : option `--watch`.
-- [Node.js 22.23.5 — publication de sécurité du 11 novembre 2026](https://nodejs.org/en/blog/release/v22.23.5) : suivi du correctif postérieur au pin de l'archive.
+- [npm CLI 10 : `package.json`](https://docs.npmjs.com/cli/v10/configuring-npm/package-json/) : champs `private`, `type`, `scripts` et `engines`.
+- [npm CLI 10 : scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts/) : commandes `npm start`, `npm test` et `npm run <nom>`.
+- [Node.js v22.23.4 : Packages](https://nodejs.org/docs/v22.23.4/api/packages.html) : portée du champ `type`, `.mjs` et `.cjs`.
+- [Node.js v22.23.4 : Test runner](https://nodejs.org/docs/v22.23.4/api/test.html) : découverte et exécution des tests avec `node --test`.
+- [Node.js v22.23.4 : CLI](https://nodejs.org/docs/v22.23.4/api/cli.html) : option `--watch`.
+- [Node.js 22.23.5 : publication de sécurité du 11 novembre 2026](https://nodejs.org/en/blog/release/v22.23.5) : suivi du correctif postérieur au pin de l'archive.
 
 Les champs et commandes sont stables dans leur rôle, mais les versions, options et politiques de support peuvent évoluer. Revalide les références lors d'une mise à jour du runtime AF ou avant de copier une procédure dans un nouveau projet.
 

@@ -43,18 +43,18 @@ Tu n'as pas besoin d'installer un deuxième shell pour cette leçon. Choisis **u
 
 ## 2. Les commandes de base
 
-Le **dossier courant** (*current working directory* : le dossier dans lequel le shell travaille maintenant) est ton point de départ. Une commande qui utilise un nom de fichier ou de dossier sans chemin complet cherche généralement cet élément depuis ce dossier.
+Le **dossier courant** (_current working directory_ : le dossier dans lequel le shell travaille maintenant) est ton point de départ. Une commande qui utilise un nom de fichier ou de dossier sans chemin complet cherche généralement cet élément depuis ce dossier.
 
-Un **chemin** (*path* : l'adresse d'un fichier ou d'un dossier) indique où se trouve un élément. Les commandes ci-dessous servent à afficher ce chemin, voir le contenu du dossier et changer d'emplacement.
+Un **chemin** (_path_ : l'adresse d'un fichier ou d'un dossier) indique où se trouve un élément. Les commandes ci-dessous servent à afficher ce chemin, voir le contenu du dossier et changer d'emplacement.
 
-| Action | Bash / zsh | PowerShell |
-|---|---|---|
-| Afficher le dossier courant | `pwd` | `Get-Location` |
-| Lister le contenu du dossier courant | `ls` | `Get-ChildItem` |
-| Entrer dans un sous-dossier existant | `cd nom-du-dossier` | `Set-Location nom-du-dossier` |
-| Revenir au dossier parent | `cd ..` | `Set-Location ..` |
-| Revenir au dossier personnel | `cd ~` | `Set-Location $HOME` |
-| Créer un dossier | `mkdir nom-du-dossier` | `New-Item -ItemType Directory -Path nom-du-dossier` |
+| Action                               | Bash / zsh             | PowerShell                                          |
+| ------------------------------------ | ---------------------- | --------------------------------------------------- |
+| Afficher le dossier courant          | `pwd`                  | `Get-Location`                                      |
+| Lister le contenu du dossier courant | `ls`                   | `Get-ChildItem`                                     |
+| Entrer dans un sous-dossier existant | `cd nom-du-dossier`    | `Set-Location nom-du-dossier`                       |
+| Revenir au dossier parent            | `cd ..`                | `Set-Location ..`                                   |
+| Revenir au dossier personnel         | `cd ~`                 | `Set-Location $HOME`                                |
+| Créer un dossier                     | `mkdir nom-du-dossier` | `New-Item -ItemType Directory -Path nom-du-dossier` |
 
 **Important pour les exemples du tableau :** `nom-du-dossier` est un nom de remplacement, pas un dossier qui existe forcément. Quand tu utilises `cd` ou `Set-Location`, remplace-le par le nom exact d'un dossier visible dans la liste. N'exécute pas le texte de remplacement en espérant qu'un dossier apparaisse par magie.
 
@@ -73,13 +73,13 @@ Exécute **une commande à la fois**, dans l'ordre. Après chaque commande, lis 
 
 ### Windows : PowerShell 5.1 ou PowerShell 7
 
-**Étape 1 — Va dans ton dossier personnel.**
+**Étape 1 : Va dans ton dossier personnel.**
 
 ```powershell
 Set-Location $HOME
 ```
 
-**Étape 2 — Vérifie où tu te trouves.**
+**Étape 2 : Vérifie où tu te trouves.**
 
 ```powershell
 Get-Location
@@ -87,7 +87,7 @@ Get-Location
 
 Le chemin affiché correspond à ton dossier personnel Windows.
 
-**Étape 3 — Crée l'espace de pratique.**
+**Étape 3 : Crée l'espace de pratique.**
 
 ```powershell
 New-Item -ItemType Directory -Path af-shell-practice -Force
@@ -95,13 +95,13 @@ New-Item -ItemType Directory -Path af-shell-practice -Force
 
 Cette commande crée le dossier `af-shell-practice` dans ton dossier personnel. Si ce dossier existe déjà, `-Force` réutilise le dossier existant ; il ne supprime pas son contenu.
 
-**Étape 4 — Entre dans le dossier.**
+**Étape 4 : Entre dans le dossier.**
 
 ```powershell
 Set-Location af-shell-practice
 ```
 
-**Étape 5 — Vérifie le nouveau chemin.**
+**Étape 5 : Vérifie le nouveau chemin.**
 
 ```powershell
 Get-Location
@@ -109,13 +109,13 @@ Get-Location
 
 Le chemin affiché doit se terminer par `af-shell-practice`.
 
-**Étape 6 — Reviens au dossier parent.**
+**Étape 6 : Reviens au dossier parent.**
 
 ```powershell
 Set-Location ..
 ```
 
-**Étape 7 — Vérifie que le dossier est bien là.**
+**Étape 7 : Vérifie que le dossier est bien là.**
 
 ```powershell
 Get-ChildItem
@@ -125,13 +125,13 @@ Repère `af-shell-practice` dans la liste.
 
 ### macOS / Linux : Bash ou zsh
 
-**Étape 1 — Va dans ton dossier personnel.**
+**Étape 1 : Va dans ton dossier personnel.**
 
 ```bash
 cd ~
 ```
 
-**Étape 2 — Vérifie où tu te trouves.**
+**Étape 2 : Vérifie où tu te trouves.**
 
 ```bash
 pwd
@@ -139,7 +139,7 @@ pwd
 
 Le chemin affiché correspond à ton dossier personnel.
 
-**Étape 3 — Crée l'espace de pratique.**
+**Étape 3 : Crée l'espace de pratique.**
 
 ```bash
 mkdir -p af-shell-practice
@@ -147,13 +147,13 @@ mkdir -p af-shell-practice
 
 Cette commande crée le dossier `af-shell-practice`. Avec `-p`, elle ne signale pas d'erreur si le dossier existe déjà et ne remplace pas son contenu.
 
-**Étape 4 — Entre dans le dossier.**
+**Étape 4 : Entre dans le dossier.**
 
 ```bash
 cd af-shell-practice
 ```
 
-**Étape 5 — Vérifie le nouveau chemin.**
+**Étape 5 : Vérifie le nouveau chemin.**
 
 ```bash
 pwd
@@ -161,13 +161,13 @@ pwd
 
 Le chemin affiché doit se terminer par `/af-shell-practice`.
 
-**Étape 6 — Reviens au dossier parent.**
+**Étape 6 : Reviens au dossier parent.**
 
 ```bash
 cd ..
 ```
 
-**Étape 7 — Vérifie que le dossier est bien là.**
+**Étape 7 : Vérifie que le dossier est bien là.**
 
 ```bash
 ls
@@ -179,12 +179,12 @@ Repère `af-shell-practice` dans la liste.
 
 Ne relance pas des commandes au hasard. Reviens à une vérification simple :
 
-| Ce que tu vois | Ce que tu vérifies |
-|---|---|
-| « Le dossier n'existe pas » ou `PathNotFound` | Affiche le dossier courant (`pwd` ou `Get-Location`), liste son contenu, puis vérifie l'orthographe du nom. |
-| « Accès refusé » | Vérifie que tu travailles dans ton dossier personnel. Ne relance pas le terminal en administrateur pour contourner le problème. |
-| La commande n'est pas reconnue | Vérifie que tu as choisi le bon parcours : Bash/zsh ou PowerShell. Les syntaxes ne sont pas interchangeables. |
-| Tu ne sais plus où tu es | Exécute uniquement `pwd` ou `Get-Location`. Cette commande ne modifie rien : elle affiche ta position. |
+| Ce que tu vois                                | Ce que tu vérifies                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| « Le dossier n'existe pas » ou `PathNotFound` | Affiche le dossier courant (`pwd` ou `Get-Location`), liste son contenu, puis vérifie l'orthographe du nom.                     |
+| « Accès refusé »                              | Vérifie que tu travailles dans ton dossier personnel. Ne relance pas le terminal en administrateur pour contourner le problème. |
+| La commande n'est pas reconnue                | Vérifie que tu as choisi le bon parcours : Bash/zsh ou PowerShell. Les syntaxes ne sont pas interchangeables.                   |
+| Tu ne sais plus où tu es                      | Exécute uniquement `pwd` ou `Get-Location`. Cette commande ne modifie rien : elle affiche ta position.                          |
 
 Si tu as un nom de dossier avec des espaces, utilise les guillemets indiqués plus haut. Si le problème continue, arrête-toi et demande de l'aide avec le message d'erreur exact.
 
@@ -218,12 +218,12 @@ Tu n'as pas besoin d'une capture d'écran, d'un rapport, d'un commit Git ou d'un
 
 ## Ce qu'on garde pour plus tard
 
-| Notion | Priorité proposée | Pourquoi elle attend |
-|---|---|---|
-| Reconnaître `grep` ou `Select-String` dans une documentation | P3 — à comprendre et reconnaître | La recherche dans les fichiers sera utile lorsqu'une activité demandera d'inspecter un projet ou des logs. |
-| Recherche récursive, pipes et redirections | P4 — complémentaire ou différé | Ces commandes combinent plusieurs opérations ; elles seront plus claires avec un besoin concret et des règles de sécurité adaptées. |
-| Copier, déplacer ou supprimer des fichiers depuis le shell | P4 — complémentaire ou différé | Ces opérations peuvent modifier ou détruire des données ; elles méritent une pratique dédiée dans un contexte contrôlé. |
-| Scripts shell et automatisation | P4 — complémentaire ou différé | Il faut d'abord être à l'aise avec les commandes simples et leurs effets. |
+| Notion                                                       | Priorité proposée                | Pourquoi elle attend                                                                                                                |
+| ------------------------------------------------------------ | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Reconnaître `grep` ou `Select-String` dans une documentation | P3 : à comprendre et reconnaître | La recherche dans les fichiers sera utile lorsqu'une activité demandera d'inspecter un projet ou des logs.                          |
+| Recherche récursive, pipes et redirections                   | P4 : complémentaire ou différé   | Ces commandes combinent plusieurs opérations ; elles seront plus claires avec un besoin concret et des règles de sécurité adaptées. |
+| Copier, déplacer ou supprimer des fichiers depuis le shell   | P4 : complémentaire ou différé   | Ces opérations peuvent modifier ou détruire des données ; elles méritent une pratique dédiée dans un contexte contrôlé.             |
+| Scripts shell et automatisation                              | P4 : complémentaire ou différé   | Il faut d'abord être à l'aise avec les commandes simples et leurs effets.                                                           |
 
 Tu n'as pas à mémoriser ces commandes pour continuer. Garde simplement en tête qu'elles existent ; AF les reprendra au moment utile.
 

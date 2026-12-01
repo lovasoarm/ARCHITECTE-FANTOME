@@ -61,7 +61,7 @@ Choisis une seule méthode d'installation ci-dessous. Évite de mélanger un ins
 
 ## 3. Installer Node.js selon ton système
 
-### Windows — méthode A : installeur officiel
+### Windows : méthode A : installeur officiel
 
 C'est la méthode la plus simple si tu n'as pas besoin de changer souvent de version.
 
@@ -73,7 +73,7 @@ C'est la méthode la plus simple si tu n'as pas besoin de changer souvent de ver
 
 Avec cette méthode, n'exécute pas `nvm install` ni `nvm use` : l'installeur a déjà installé Node.js.
 
-### Windows — méthode B : nvm-windows
+### Windows : méthode B : nvm-windows
 
 `nvm-windows` est un **gestionnaire de versions** (un outil qui permet d'installer plusieurs versions de Node.js et de choisir celle à utiliser). Choisis-le seulement si tu as une vraie raison de changer de version selon les projets.
 
@@ -90,7 +90,7 @@ nvm use 22.23.5
 
 Avec `nvm-windows`, indique toujours la version dans la commande. Ne pars pas du principe que l'outil lit automatiquement le fichier `.nvmrc`.
 
-### macOS / Linux — nvm
+### macOS / Linux : nvm
 
 `nvm` permet d'installer et de sélectionner une version de Node.js sans remplacer manuellement les fichiers du système.
 
