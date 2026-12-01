@@ -7,73 +7,250 @@ transfer_distance: low
 assessment_role: instructional_checkpoint
 ---
 
-> **SCÈNE CRAZYDEVS : Mur Maria :** découper un système, c'est choisir où placer les murs et surtout où ne pas en mettre. Chaque frontière doit payer son loyer en autonomie, résilience ou changement futur.
+> **BRIEFING CRAZYDEVS :** avant d'envoyer un système sur le terrain, on vérifie qu'il démarre, qu'on comprend son comportement et qu'on sait réagir à un premier problème. Ici, même principe : pas besoin de maîtriser toute l'ingénierie pour écrire et exécuter ton premier fichier.
 
-# START HERE : Tu es ici
+# START HERE : ton premier départ
 
 Bienvenue dans **ARCHITECTE-FANTOME**.
 
-Tu n’as pas besoin de lire l’arborescence. Le dépôt contient tout le parcours, des bases aux systèmes avancés : ce n'est pas une liste de tâches à ouvrir maintenant. Pour cette première séance, suis uniquement les quatre actions ci-dessous. Les annexes, projets avancés, modules Cloud/IA et autres dossiers attendront leur étape.
+Tu commences au niveau zéro ? Parfait. Tu peux démarrer sans avoir déjà programmé, utilisé Git, ouvert un terminal ou étudié l'architecture logicielle.
 
-## 1. Tu es ici
+Tu vas simplement préparer ton environnement, apprendre à te déplacer dans ton ordinateur et exécuter ton premier fichier JavaScript.
 
-Ce fichier est la porte d’entrée. Il explique le premier pas, pas tout le parcours.
+Le dépôt AF contient beaucoup de ressources. Certaines sont destinées aux ingénieurs expérimentés, aux systèmes distribués, au Cloud et à l'IA. **Tu n'as absolument pas besoin de les ouvrir maintenant.**
 
-## 2. Fais maintenant : le noyau obligatoire
+On avance dans l'ordre. Une étape, une pratique, une preuve.
 
-1. Lis **[Pourquoi commencer ici ?](01A-00-why-getting-started.md)**.
-2. Ouvre ton application de terminal et parcours **[Shell : survie en territoire hostile](04-shell_survival.md)** pour apprendre à te repérer. Tu n'as pas à mémoriser toutes les commandes.
-3. Prépare ton environnement avec **[Installation](02-install.md)**. Tu auras déjà vu les commandes de navigation nécessaires.
-4. Fais **[Day One](03-day_one.md)** : crée un fichier, exécute-le, lis une erreur simple et corrige-la.
+## 1. Ton premier parcours : le noyau obligatoire
 
-Git, les gestionnaires de paquets et la sécurité personnelle sont des ressources du même dossier, mais tu les travailles au moment indiqué par l'activité : [Git](05-git_101.md), [gestionnaires de paquets](06-package_managers.md), [sécurité personnelle](07-devsec_perso.md) et [package.json](08-PACKAGE_JSON_README.md). Tu n'as pas besoin d'installer ou de maîtriser tous ces outils avant ton premier exercice.
+Suis ces quatre étapes dans cet ordre.
 
-## 3. Ensuite : la route officielle
+### Étape 1 : comprendre pourquoi tu commences ici
 
-Quand le noyau obligatoire de Getting Started est terminé, ouvre **[le Prologue](../02-PROLOGUE/README.md)**. Termine-le avant le **[Référentiel](../03-REFERENTIEL/README.md)**, puis suis la Route apprenant. Ne saute pas directement au Référentiel.
+Lis [`01A-00-why-getting-started.md`](01A-00-why-getting-started.md).
 
-## 3A. Repères pour les 7 premiers jours
+Tu découvriras pourquoi un environnement de travail doit être préparé avant de commencer à construire un logiciel.
 
-Ce calendrier est un repère souple, pas un examen ni une obligation d'avancer chaque jour. Étale les étapes selon ton rythme :
+Tu n'as pas besoin de mémoriser le vocabulaire technique. Comprends simplement le problème que cette étape cherche à éviter.
 
-| Jour | Action                                                                                                      | Sortie minimale                                                          |
-| ---- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| J1   | Environnement + premier cycle écrire/exécuter/casser/réparer                                                | commande fonctionnelle + première trace                                  |
-| J2   | Prologue                                                                                                    | domaine candidat et hypothèses initiales notés, sans choix définitif     |
-| J3   | Référentiel                                                                                                 | une lacune nommée + prochaine ressource interne                          |
-| J4   | Début de Fundamentals, dans l'ordre canonique                                                               | première notion travaillée et pratique locale correspondante             |
-| J5   | Poursuite de Fundamentals                                                                                   | une pratique répétée sans recopier, avec résultat noté                   |
-| J6   | Poursuite de Fundamentals ; ne commence pas Problem Solving avant la fin de la route canonique Fundamentals | prochaine étape réellement atteinte, sans sauter de notion               |
-| J7   | Revue de la progression réelle                                                                              | une preuve courte, une difficulté restante et la prochaine action exacte |
+### Étape 2 : apprendre à te repérer dans le terminal
 
-Tu n'as pas besoin d'avoir « fini » un module ou le corpus en sept jours. À la fin de J7, tu dois surtout savoir montrer **ce que tu as réellement travaillé**, **ce que tu sais encore expliquer** et **ce que tu vas faire ensuite**. Ne commence pas Problem Solving avant d'avoir validé la route canonique de Fundamentals. Pour la première preuve, crée une entrée `PREUVES/00-premiere-preuve.md` dans un **dossier local de travail** (un simple dossier sur ton ordinateur suffit). Git, GitHub et un dépôt distant ne sont pas nécessaires. Si tu as déjà un journal, tu peux y ajouter cette entrée. Le domaine est encore candidat : ne le présente pas comme un fil rouge définitivement qualifié avant le Cadrage.
+Ouvre ton application de terminal et suis [`04-shell_survival.md`](04-shell_survival.md).
 
-### Si tu bloques
+Le terminal est l'application dans laquelle tu écris des commandes. Le shell est le programme qui interprète ces commandes (par exemple PowerShell, Bash ou zsh).
 
-1. Lis la consigne et nomme exactement ce qui manque.
-2. Utilise [Où chercher de l'aide](../../06-ANNEXES-TRANSVERSES/02-OU-CHERCHER-DE-L-AIDE.md) avant une recherche externe.
-3. Réduis la tâche à une preuve courte et observable.
-4. Note le blocage dans ton journal, puis reprends à la prochaine action ; ne rattrape pas tout le corpus.
+Ton objectif :
 
-### Le parcours vivant
+- savoir dans quel dossier tu te trouves ;
+- afficher le contenu d'un dossier ;
+- entrer dans un autre dossier ;
+- revenir au dossier précédent.
 
-Après le CORE, transforme progressivement une preuve pédagogique en preuve de terrain avec le [Pont preuve terrain](../../06-ANNEXES-TRANSVERSES/43-PONT-PREUVE-TERRAIN.md), puis rassemble tes preuves dans la [sortie portfolio](../../05-MAITRISE/06-ANNEXES/27_synthese_mini_projects/03-portfolio.md).
+Tu n'as pas à apprendre des dizaines de commandes. Ces quatre gestes suffisent pour commencer.
 
-## 4. À la fin de cette première étape
+### Étape 3 : préparer ton environnement
 
-Tu dois seulement avoir :
+Suis [`02-install.md`](02-install.md).
 
-- un environnement fonctionnel ;
-- un fichier JavaScript exécuté avec un résultat visible ;
-- une erreur simple identifiée puis corrigée ;
-- une idée claire de la prochaine étape : le Prologue.
+Tu vas préparer :
 
-## La règle la plus importante
+- Node.js (le runtime, c'est-à-dire le programme qui exécute ton JavaScript en dehors du navigateur) ;
+- ton éditeur de code ;
+- les commandes nécessaires pour vérifier que ton installation fonctionne.
 
-Ne lis pas quinze dossiers « pour être prêt ». **Fais le premier exercice.** À chaque séance, lis une seule ressource de l'étape courante, pratique ce qu'elle demande et garde une preuve courte. Une annexe ou un défi marqué `facultatif`, `différé` ou `approfondissement` peut attendre ; tu n'as pas à le rattraper avant de continuer.
+**Important :** respecte la version de Node.js indiquée dans le guide d'installation et dans les fichiers de configuration AF. Ne remplace pas toi-même la version de référence par une autre simplement parce qu'elle est plus récente. Une migration de version doit être vérifiée, pas improvisée.
 
-Le parcours est conçu pour t’apprendre en mouvement.
+### Étape 4 : ton premier fichier JavaScript
 
-## Défi facultatif : changer d'avis
+Ouvre [`03-day_one.md`](03-day_one.md).
 
-Quand tu seras à l'aise avec le parcours, écris un conseil en une phrase, imagine une information qui le rendrait mauvais, puis explique ce que tu modifierais. Ce défi n'est pas un prérequis pour terminer Getting Started.
+Tu vas réaliser ton premier cycle de travail :
+
+1. créer un fichier JavaScript ;
+2. écrire quelques instructions ;
+3. exécuter le fichier avec Node.js ;
+4. observer une erreur de syntaxe (une instruction que JavaScript ne parvient pas à analyser) ;
+5. comprendre le problème et corriger le fichier ;
+6. relancer le programme et vérifier le résultat.
+
+C'est ton premier contact avec le debugging (la recherche et la correction d'un problème dans un programme).
+
+**Voilà.** Tu viens de construire ta première boucle de travail logiciel : écrire, exécuter, observer, corriger.
+
+Tu n'as pas besoin de Git, GitHub, Docker ou d'un gestionnaire de paquets pour réaliser ce premier exercice.
+
+## 2. Savoir ce qui est important maintenant
+
+Toutes les ressources d'AF n'ont pas la même importance, et toutes les compétences ne doivent pas être maîtrisées au même moment.
+
+Une compétence peut être fondamentale pour ton futur métier sans être nécessaire aujourd'hui.
+
+### Comprendre les priorités Crazydev
+
+| Priorité | Signification | Ce que tu dois faire |
+|---|---|---|
+| P1 | Fondamental à maîtriser | Comprendre, pratiquer, expliquer et produire la preuve attendue. |
+| P2 | Important à savoir appliquer | Savoir pourquoi et quand l'utiliser, puis pratiquer dans un contexte réaliste. |
+| P3 | À comprendre et reconnaître | Comprendre l'idée, reconnaître les situations concernées et connaître les limites principales. |
+| P4 | Complémentaire, différé ou facultatif | Le reporter sans culpabiliser jusqu'à ce qu'il devienne utile. |
+| P5 | Référence et culture technique | Savoir retrouver l'information au besoin, sans la mémoriser. |
+
+Ces priorités sont des repères pédagogiques. Elles ne remplacent pas les statuts officiels du curriculum et ne créent aucune nouvelle gate (condition supplémentaire de validation).
+
+### Les priorités de Getting Started
+
+| Ressource / compétence | Importance pour le GOD OBJECTIF | Priorité maintenant | Profondeur attendue |
+|---|---|---|---|
+| Navigation dans le terminal | P2 | P1 | Appliquer avec guide, puis refaire seul les quatre gestes essentiels. |
+| Node.js et environnement | P3 | P1 | Installer avec le guide, vérifier la version et comprendre le rôle du runtime. |
+| Premier cycle de debugging | P1 | P1 | Exécuter, observer une erreur, la corriger et expliquer le résultat. |
+| Git | P2 | P4 | Apprendre le cycle local avant une activité qui l'exige. |
+| Gestionnaires de paquets | P2 | P4 | Comprendre leur rôle et savoir installer les dépendances d'un projet lorsqu'il le demande. |
+| Sécurité personnelle | P2 | P4 | Étudier avant de manipuler des comptes professionnels, des clés ou des secrets réels. |
+| `package.json` | P3 | P4 | Comprendre les principaux champs lorsqu'un projet utilise ce fichier. |
+| Challenge 95 | P4 | P4 | Auto-vérification facultative après le premier passage. |
+| Checkpoint Pack 97 | P4 | P4 | Vérification complémentaire différée, sans gate supplémentaire. |
+| Grimoire 90 | P5 | P5 | Retrouver une information au besoin. |
+| Mode Survie 09 | P4 | P4 | Consulter comme parcours accéléré facultatif, sans remplacer la route CORE. |
+
+**Comment lire ce tableau :**
+
+- « Importance pour le GOD OBJECTIF » indique la valeur de la compétence dans ta trajectoire professionnelle à long terme.
+- « Priorité maintenant » indique ce qui mérite réellement ton attention à l'étape actuelle.
+- « Profondeur attendue » indique jusqu'où tu dois apprendre la notion.
+
+Exemple : Git est important dans le travail logiciel, mais il ne bloque pas l'exécution de ton premier fichier JavaScript. Tu n'as donc aucune raison de l'étudier avant d'avoir terminé ton premier exercice.
+
+Une ressource différée n'est pas abandonnée. Elle attend simplement le bon moment dans la progression.
+
+## 3. Ta sortie du noyau : ce que tu dois réellement savoir faire
+
+Tu peux terminer Getting Started lorsque tu es capable de :
+
+- [ ] Ouvrir un terminal et te déplacer dans les dossiers.
+- [ ] Exécuter `node -v` et reconnaître la version de Node.js installée.
+- [ ] Créer un fichier `.js` et l'exécuter avec Node.js.
+- [ ] Repérer une erreur de syntaxe simple.
+- [ ] Corriger cette erreur et vérifier que le programme fonctionne ensuite.
+
+Il ne s'agit pas de connaître toutes les commandes ni de réciter une définition. Tu dois avoir réalisé ces opérations et comprendre globalement ce qui s'est passé.
+
+### Ta première preuve
+
+Garde une trace courte de ton travail dans un fichier texte local ou dans ton journal personnel.
+
+Tu peux utiliser cette structure :
+
+```text
+PREMIER CYCLE : GETTING STARTED
+
+Date :
+Système utilisé :
+Terminal / shell :
+Version Node.js :
+
+Commande exécutée :
+Résultat observé :
+
+Erreur rencontrée :
+Cause identifiée :
+Correction effectuée :
+
+Ce que j'ai compris :
+Ce qui me reste à éclaircir :
+```
+
+Une note honnête suffit.
+
+**Aucun compte GitHub, dépôt distant, commit, capture d'écran ou portfolio n'est nécessaire.**
+
+Ne fabrique jamais une preuve pour cocher une case. Si une opération n'a pas été réalisée, indique simplement qu'elle reste à faire.
+
+Cette trace est une preuve pédagogique locale, pas une expérience professionnelle en production.
+
+## 4. Ce qui vient après
+
+Une fois le noyau de démarrage terminé, suis la progression officielle :
+
+**Getting Started → Prologue → Référentiel → Fundamentals**
+
+### Première destination : le Prologue
+
+Ouvre [`02-PROLOGUE`](../02-PROLOGUE/README.md).
+
+Tu vas découvrir la logique du parcours, ses objectifs et commencer à identifier un domaine candidat (un sujet que tu pourrais étudier et développer progressivement).
+
+Tu n'as pas besoin de savoir concevoir un système ou de choisir définitivement ton fil rouge.
+
+### Deuxième destination : le Référentiel
+
+Après le Prologue, ouvre [`03-REFERENTIEL`](../03-REFERENTIEL/README.md).
+
+Tu apprendras à comprendre les compétences, suivre ta progression et reconnaître ce que tu sais réellement faire ou ce qu'il te reste à apprendre.
+
+### Troisième destination : Fundamentals
+
+Ensuite, ouvre [`04-FUNDAMENTALS`](../04-FUNDAMENTALS/README.md).
+
+C'est là que commence la construction progressive de tes fondations en JavaScript et en raisonnement logiciel.
+
+Suis son ordre canonique. Ne commence pas Problem Solving avant d'avoir terminé le parcours Fundamentals prévu pour cette étape.
+
+**Ne saute pas les étapes intermédiaires simplement parce que tu as envie de coder directement.** Elles servent à construire des repères qui te seront utiles pendant tout le reste d'AF.
+
+## 5. Si tu bloques
+
+Un problème d'installation ou une commande qui échoue ne signifie pas que tu n'es pas fait pour le développement.
+
+Un ingénieur ne résout pas un incident en recommençant tout son système au hasard.
+
+Procède ainsi :
+
+1. Relis la consigne exacte de l'étape où tu bloques.
+2. Relève la commande exécutée et le message d'erreur.
+3. Consulte le dépannage de [`02-install.md`](02-install.md) ou de [`04-shell_survival.md`](04-shell_survival.md), selon le problème.
+4. Note ce que tu observes et reprends uniquement l'étape concernée.
+
+Pour une difficulté qui dépasse ce module, consulte [Où chercher de l'aide](../../06-ANNEXES-TRANSVERSES/02-OU-CHERCHER-DE-L-AIDE.md).
+
+Ne publie jamais de mot de passe, de clé privée, de token ou de donnée sensible pour demander de l'aide.
+
+Tu n'as pas à recommencer tout le parcours pour une seule erreur.
+
+## 6. Quelques ressources que tu retrouveras plus tard
+
+Le dossier contient d'autres ressources utiles. Voici leur rôle, pour que tu saches qu'elles existent sans te sentir obligé de les ouvrir :
+
+- [`00-PREREQUIS.md`](00-PREREQUIS.md) : auto-test d'entrée. Aucun acquis préalable n'est attendu.
+- [`05-git_101.md`](05-git_101.md) : apprendre à suivre et enregistrer les modifications de ton code.
+- [`06-package_managers.md`](06-package_managers.md) : comprendre comment un projet utilise des bibliothèques et des dépendances.
+- [`07-devsec_perso.md`](07-devsec_perso.md) : protéger tes comptes, tes clés et tes secrets.
+- [`08-PACKAGE_JSON_README.md`](08-PACKAGE_JSON_README.md) : apprendre à lire la configuration d'un projet Node.js.
+- [`09-ROUTE-SURVIE.md`](09-ROUTE-SURVIE.md) : parcours accéléré facultatif orienté employabilité.
+- [`95-challenge.md`](95-challenge.md) : vérification facultative après ton premier passage.
+- [`97-CHECKPOINT-PACK`](97-CHECKPOINT-PACK/README.md) : ressources complémentaires de vérification, différées et non bloquantes.
+- [`90-grimoire.md`](90-grimoire.md) : mémo à consulter lorsque tu recherches une information.
+
+Tu n'as pas besoin de les terminer pour sortir du noyau obligatoire.
+
+### Et Kintana ?
+
+[Kintana](../../06-ANNEXES-TRANSVERSES/77-FIL-ROUGE-KINTANA/README.md) est un cas d'étude pédagogique commun utilisé progressivement dans AF.
+
+Dans ce module, il sert uniquement de contexte illustratif. Tu n'as pas à installer Kintana, cloner un dépôt, développer un produit ou réaliser une mission métier pour terminer Getting Started.
+
+Ses activités pratiques viendront lorsque les prérequis correspondants seront acquis.
+
+## La règle du départ
+
+**N'essaie pas de devenir ingénieur avant d'avoir écrit et exécuté ton premier fichier.**
+
+Avance par séance. Travaille la ressource de l'étape actuelle, pratique ce qu'elle enseigne et garde une trace de ce que tu as réellement appris.
+
+Tu peux prendre plusieurs jours ou plusieurs semaines pour cette première étape. Il n'existe aucune obligation de terminer le module en sept jours.
+
+Le but n'est pas d'avancer vite pour remplir des cases. Le but est de construire des fondations qui tiennent quand les problèmes deviennent sérieux.
+
+**Un premier fichier exécuté vaut mieux que quinze dossiers ouverts sans rien comprendre.**
+
+Bienvenue dans AF. Le terrain commence ici.
